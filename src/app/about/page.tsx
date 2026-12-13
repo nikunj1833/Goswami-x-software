@@ -16,12 +16,14 @@ export const metadata: Metadata = {
     description:
       "Learn about RN Developer (RN SOFTWARE DEVELOPER), our mission, technical capabilities in Android app development, game creation, and custom software solutions.",
     siteName: "RN Developer",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "RN Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "About RN Developer — Mobile Apps, Games & Software Development",
     description:
       "Learn about RN Developer (RN SOFTWARE DEVELOPER), our mission, technical capabilities in Android app development, game creation, and custom software solutions.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -86,8 +88,8 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
 
-      <main className="relative z-[2] min-h-screen pt-28 pb-20">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <main className="relative z-[2] min-h-screen pt-24 sm:pt-28 pb-20">
+        <div className="mx-auto max-w-[76rem] px-4 sm:px-6 md:px-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
@@ -119,7 +121,7 @@ export default function AboutPage() {
           <div className="space-y-12">
             {/* Overview & Mission */}
             <section
-              className="rounded-2xl border p-7 sm:p-10"
+              className="rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -153,8 +155,7 @@ export default function AboutPage() {
               <div className="mt-6 grid gap-6 md:grid-cols-3">
                 {/* Capability 1 */}
                 <div
-                  className="rounded-2xl border p-6 flex flex-col justify-between"
-                  style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
@@ -176,8 +177,7 @@ export default function AboutPage() {
 
                 {/* Capability 2 */}
                 <div
-                  className="rounded-2xl border p-6 flex flex-col justify-between"
-                  style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
@@ -199,8 +199,7 @@ export default function AboutPage() {
 
                 {/* Capability 3 */}
                 <div
-                  className="rounded-2xl border p-6 flex flex-col justify-between"
-                  style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
@@ -224,7 +223,7 @@ export default function AboutPage() {
 
             {/* Development Approach */}
             <section
-              className="rounded-2xl border p-7 sm:p-10"
+              className="rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -290,7 +289,7 @@ export default function AboutPage() {
 
             {/* Why Work With RN Developer */}
             <section
-              className="rounded-2xl border p-7 sm:p-10"
+              className="rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -334,10 +333,10 @@ export default function AboutPage() {
 
             {/* Call to Action */}
             <section
-              className="rounded-2xl border p-8 sm:p-12 text-center"
+              className="rounded-xl border p-8 sm:p-12 text-center"
               style={{
-                borderColor: "var(--line)",
-                background: "linear-gradient(155deg, var(--bg-soft), var(--surface))",
+                borderColor: "var(--line-strong)",
+                backgroundColor: "var(--bg-soft)",
               }}
             >
               <h2 className="font-serif text-3xl sm:text-4xl" style={{ color: "var(--fg)" }}>
@@ -350,16 +349,14 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
-                  style={{ color: "var(--bg)" }}
+                  className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
                 >
                   Start a Project Inquiry
                   <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:opacity-100"
-                  style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+                  className="btn-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
                 >
                   Explore Services
                 </Link>

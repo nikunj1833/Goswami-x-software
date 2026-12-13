@@ -4,8 +4,8 @@
   "description": "RN Developer is an independent software development business specializing in Android applications, casual mobile games, Play Store publishing guidance, and custom web software.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#08090A",
+  "theme_color": "#0D0F10",
   "icons": [
     {
       "src": "/favicon.ico?v=4",

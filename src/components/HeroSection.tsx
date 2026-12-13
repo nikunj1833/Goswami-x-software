@@ -1,94 +1,112 @@
 import Link from "next/link";
+import { HeroStudioVisual } from "./ProductVisuals";
+
+const disciplines = [
+  "Android Kotlin",
+  "React Native",
+  "Casual 2D Games",
+  "Next.js & TypeScript",
+  "Google Play Console",
+];
 
 export default function HeroSection() {
   return (
     <section
       id="top"
-      className="relative mx-auto max-w-[72rem] px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-20 overflow-hidden"
+      className="relative overflow-hidden border-b"
+      style={{ borderColor: "var(--line)" }}
     >
-      <div className="glow -top-40 -left-40" />
+      {/* Subtle architectural blueprint grid localized behind Hero only */}
+      <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <p
-        className="hero-line font-mono text-sm"
-        style={{ color: "var(--accent)", animationDelay: ".05s" }}
-      >
-        <span
-          className="dot-pulse mr-2 inline-block h-2 w-2 rounded-full align-middle"
-          style={{ backgroundColor: "var(--accent)" }}
-        />
-        Software Development · Mobile Apps, Games &amp; Web
-      </p>
+      <div className="relative mx-auto max-w-[76rem] px-4 pb-16 pt-10 sm:px-6 md:px-10 md:pb-24 md:pt-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
+          {/* Left: Clear 5-Second Positioning & Action */}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]"
+                style={{ color: "var(--accent)" }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--accent)" }}
+                />
+                RN Software Developer
+              </span>
+              <span className="text-xs" style={{ color: "var(--line-strong)" }}>
+                /
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: "var(--fg-soft)" }}>
+                Independent Engineering Studio
+              </span>
+            </div>
 
-      <h1
-        className="relative mt-7 max-w-4xl font-serif text-[clamp(1.75rem,7.5vw,2.75rem)] leading-[1.08] tracking-tight sm:text-6xl md:text-[5.25rem]"
-        style={{ color: "var(--fg)" }}
-      >
-        <span className="hero-line block" style={{ animationDelay: ".15s" }}>
-          RN Developer builds
-        </span>
-        <span className="hero-line block" style={{ animationDelay: ".28s" }}>
-          software that feels <span className="gradient-text italic">real</span>,
-        </span>
-        <span className="hero-line block" style={{ animationDelay: ".41s" }}>
-          one project at a time.
-        </span>
-      </h1>
+            <h1
+              className="mt-5 font-serif text-[2rem] leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]"
+              style={{ color: "var(--fg)" }}
+            >
+              Engineering <span className="accent-highlight italic">Android apps</span>, 2D games
+              &amp; custom web software.
+            </h1>
 
-      <p
-        className="hero-line relative mt-8 max-w-[42rem] text-lg sm:text-xl leading-relaxed"
-        style={{ color: "var(--fg-soft)", animationDelay: ".56s" }}
-      >
-        Independent software development business specializing in high-performance Android applications, casual mobile games,
-        Google Play Store publishing support, and modern custom web software.
-      </p>
+            <p
+              className="mt-5 max-w-[36rem] text-[15px] leading-[1.7] sm:text-[17px]"
+              style={{ color: "var(--fg-soft)" }}
+            >
+              Built from scratch by an independent software engineer — native Kotlin utilities,
+              cross-platform React Native products, Play Console release pipelines, and Next.js
+              platforms shipped directly without agency layers.
+            </p>
 
-      <div
-        className="hero-line relative mt-10 flex flex-wrap items-center gap-4"
-        style={{ animationDelay: ".7s" }}
-      >
-        <a
-          href="#work"
-          className="btn-primary rounded-full px-6 py-3 text-sm font-medium"
-          style={{ color: "var(--bg)" }}
-        >
-          View selected work
-        </a>
-        <Link
-          href="/services"
-          className="rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:bg-[var(--line)]"
-          style={{ borderColor: "var(--line)", color: "var(--fg)" }}
-        >
-          Explore services
-        </Link>
-        <a
-          href="#contact"
-          className="text-sm underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
-          style={{ color: "var(--fg-soft)", textDecorationColor: "var(--line)" }}
-        >
-          Let&apos;s talk
-        </a>
-      </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#contact"
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
+              >
+                Start a Project
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#work"
+                className="btn-secondary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm"
+              >
+                Explore Real Work
+              </a>
+              <Link
+                href="/services"
+                className="px-2.5 py-2 text-sm font-medium underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                style={{ color: "var(--fg-soft)", textDecorationColor: "var(--line-strong)" }}
+              >
+                Services
+              </Link>
+            </div>
 
-      {/* Trust & capability tags */}
-      <div
-        className="hero-line relative mt-12 flex flex-wrap items-center gap-2 font-mono text-xs"
-        style={{ color: "var(--fg-soft)", animationDelay: ".85s" }}
-      >
-        <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
-          Android Kotlin
-        </span>
-        <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
-          React Native
-        </span>
-        <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
-          Android Games
-        </span>
-        <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
-          Play Console Release
-        </span>
-        <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
-          Next.js &amp; TypeScript
-        </span>
+            {/* Editorial Capability Signature Strip (Zero Template Stat Boxes) */}
+            <div className="mt-10 border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "var(--fg-soft)" }}>
+                Core Practice · Since Late 2023
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs" style={{ color: "var(--fg)" }}>
+                {disciplines.map((d, i) => (
+                  <span key={d} className="inline-flex items-center gap-2">
+                    {i > 0 && (
+                      <span aria-hidden="true" style={{ color: "var(--accent)" }}>
+                        ·
+                      </span>
+                    )}
+                    <span>{d}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Bespoke Android Hardware & Studio Composition */}
+          <div className="min-w-0">
+            <HeroStudioVisual />
+          </div>
+        </div>
       </div>
     </section>
   );

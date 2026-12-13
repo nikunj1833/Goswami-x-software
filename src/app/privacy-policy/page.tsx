@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="relative z-[2] min-h-screen pt-28 pb-20">
-      <div className="mx-auto max-w-4xl px-6 md:px-10">
+    <main className="relative z-[2] min-h-screen pt-24 sm:pt-28 pb-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 md:px-10">
         {/* Navigation Breadcrumb */}
         <div className="mb-8">
           <Link
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-10 text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
           {/* Section 1 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 2 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 3 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -139,7 +139,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 4 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -158,7 +158,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 5 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -191,7 +191,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 6 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -213,7 +213,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 7 */}
           <section
-            className="rounded-2xl border p-6 sm:p-8"
+            className="rounded-xl border p-6 sm:p-8"
             style={{
               backgroundColor: "var(--bg-soft)",
               borderColor: "var(--line)",
@@ -229,16 +229,14 @@ export default function PrivacyPolicyPage() {
             <div className="mt-4 flex flex-wrap gap-4">
               <Link
                 href="/#contact"
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium"
-                style={{ color: "var(--bg)" }}
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs"
               >
                 Contact Form
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/terms"
-                className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium transition-colors hover:opacity-100"
-                style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+                className="btn-secondary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs"
               >
                 Terms of Service
               </Link>

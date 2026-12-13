@@ -147,13 +147,13 @@ export default function LoginSuccessToast() {
         @keyframes toastPulseGlow {
           0%, 100% {
             box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.8),
-                        0 0 20px -2px rgba(217, 165, 116, 0.35),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+                        0 0 18px -2px rgba(244, 197, 66, 0.25),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
           }
           50% {
             box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.9),
-                        0 0 28px 2px rgba(217, 165, 116, 0.55),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+                        0 0 24px 0px rgba(244, 197, 66, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.14);
           }
         }
       `}</style>
@@ -174,21 +174,21 @@ export default function LoginSuccessToast() {
             setTimeout(dismissLoginToast, 350);
           }}
           title="Click to dismiss"
-          className="group relative overflow-hidden flex items-center gap-2.5 sm:gap-3 px-4 py-2.5 rounded-full border backdrop-blur-xl cursor-pointer will-change-transform transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          className="group relative overflow-hidden flex items-center gap-2.5 sm:gap-3 px-4 py-2.5 rounded-full border backdrop-blur-md cursor-pointer will-change-transform transition-transform hover:scale-[1.02] active:scale-[0.98]"
           style={{
             animation: isExiting
               ? "toastSpringOut 350ms cubic-bezier(0.4, 0, 0.2, 1) forwards"
               : "toastSpringIn 420ms cubic-bezier(0.16, 1.35, 0.3, 1) forwards, toastPulseGlow 2.5s ease-in-out infinite",
-            backgroundColor: "#1D1611",
-            borderColor: "rgba(217, 165, 116, 0.7)",
+            backgroundColor: "#151719",
+            borderColor: "rgba(244, 197, 66, 0.55)",
           }}
         >
-          {/* Animated Gold Checkmark Badge */}
+          {/* Checkmark Badge */}
           <div
             className="flex h-5 w-5 items-center justify-center rounded-full shrink-0 shadow-sm"
             style={{
-              background: "linear-gradient(135deg, var(--accent-soft), var(--accent))",
-              color: "#15100C",
+              backgroundColor: "#F4C542",
+              color: "#08090A",
               animation: "checkmarkPop 480ms cubic-bezier(0.175, 0.885, 0.32, 1.275) 80ms backwards",
             }}
             aria-hidden="true"
@@ -211,24 +211,21 @@ export default function LoginSuccessToast() {
             </svg>
           </div>
 
-          {/* Crisp Message Text */}
-          <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-tight whitespace-nowrap text-[#FAF7F2]">
+          <span className="font-sans text-xs sm:text-[13px] font-semibold tracking-tight whitespace-nowrap text-[#F7F7F5]">
             Successfully logged in
           </span>
 
-          {/* Subtle Close '×' Icon on hover */}
           <span
-            className="opacity-40 group-hover:opacity-100 transition-opacity text-xs font-mono ml-0.5 text-[#D9A574]"
+            className="opacity-50 group-hover:opacity-100 transition-opacity text-xs font-mono ml-0.5 text-[#F4C542]"
             aria-hidden="true"
           >
             ×
           </span>
 
-          {/* Slim Timer Depletion Line at the bottom */}
           <div
             className="absolute bottom-0 left-0 h-[2px] rounded-full pointer-events-none"
             style={{
-              background: "linear-gradient(90deg, #B97A4C, #F0A15A)",
+              background: "linear-gradient(90deg, #DDAF30, #F4C542)",
               animation: "toastProgressDeplete 3200ms linear forwards",
             }}
           />

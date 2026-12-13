@@ -17,12 +17,14 @@ export const metadata: Metadata = {
     description:
       "Get in touch with RN Developer to discuss your Android app development, casual game project, Play Store publishing guidance, or custom software requirements.",
     siteName: "RN Developer",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Contact RN Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact RN Developer — Software & App Development Inquiries",
     description:
       "Get in touch with RN Developer to discuss your Android app development, casual game project, Play Store publishing guidance, or custom software requirements.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -73,8 +75,8 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
 
-      <main className="relative z-[2] min-h-screen pt-28 pb-20">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <main className="relative z-[2] min-h-screen pt-24 sm:pt-28 pb-20">
+        <div className="mx-auto max-w-[76rem] px-4 sm:px-6 md:px-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
@@ -107,7 +109,7 @@ export default function ContactPage() {
             {/* Left Column: Context, Service Inquiries & Information */}
             <div className="space-y-8">
               <section
-                className="rounded-2xl border p-6 sm:p-8"
+                className="rounded-xl border p-6 sm:p-8"
                 style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
               >
                 <h2 className="font-serif text-xl sm:text-2xl" style={{ color: "var(--fg)" }}>
@@ -146,7 +148,7 @@ export default function ContactPage() {
               </section>
 
               <section
-                className="rounded-2xl border p-6 sm:p-8"
+                className="rounded-xl border p-6 sm:p-8"
                 style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
               >
                 <h2 className="font-serif text-lg sm:text-xl" style={{ color: "var(--fg)" }}>
@@ -174,8 +176,7 @@ export default function ContactPage() {
             {/* Right Column: Contact Form */}
             <div>
               <div
-                className="rounded-2xl border p-6 sm:p-8"
-                style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                className="surface-elevated rounded-xl p-6 sm:p-8"
               >
                 <h2 className="font-serif text-2xl" style={{ color: "var(--fg)" }}>
                   Send Your Project Inquiry

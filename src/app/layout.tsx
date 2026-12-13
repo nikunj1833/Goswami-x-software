@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
-import Loader from "@/components/Loader";
-import ParticlesBackground from "@/components/ParticlesBackground";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingControls from "@/components/FloatingControls";
@@ -41,8 +39,8 @@ const siteUrl = rawSiteUrl
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
-    { media: "(prefers-color-scheme: light)", color: "#F7F3EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0F10" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F6F4" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -79,12 +77,21 @@ export const metadata: Metadata = {
     description:
       "RN Developer is an independent software development business specializing in Android applications, casual mobile games, Play Store publishing guidance, and custom web software.",
     siteName: "RN Developer",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "RN Developer — Android Applications, Mobile Games & Custom Web Software",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "RN Developer — Android Apps, Mobile & Game Development",
     description:
       "RN Developer is an independent software development business specializing in Android applications, casual mobile games, Play Store publishing guidance, and custom web software.",
+    images: ["/og-image.png"],
   },
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
@@ -125,12 +132,10 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body
-        className="min-h-screen font-sans antialiased overflow-x-hidden"
+        className="min-h-screen font-sans antialiased"
         style={{ backgroundColor: "var(--bg)", color: "var(--fg)" }}
       >
         <AuthProvider>
-          <Loader />
-          <ParticlesBackground />
           <Header />
           {children}
           <Footer />

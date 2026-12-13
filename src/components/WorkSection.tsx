@@ -1,494 +1,258 @@
 import Link from "next/link";
+import { EarnProVisual, SmartAlarmVisual } from "./ProductVisuals";
+
+const ledgerProjects = [
+  {
+    id: "employee-management",
+    number: "03",
+    category: "Business Web App",
+    title: "Employee Management System",
+    summary: "Role-based authentication, team records workflow, and live Firebase database sync.",
+    tags: ["React.js", "Firebase Auth", "Cloud DB"],
+  },
+  {
+    id: "ecommerce-cart",
+    number: "04",
+    category: "Web Application",
+    title: "E-Commerce Cart",
+    summary: "Reactive shopping cart state, live line-item totals, discount calculation, and responsive checkout UI.",
+    tags: ["React.js", "JavaScript", "State Architecture"],
+  },
+  {
+    id: "movie-browser",
+    number: "05",
+    category: "Web Application",
+    title: "Movie Browser",
+    summary: "External RESTful film API integration with low-friction search, category filters, and media cards.",
+    tags: ["React.js", "REST API", "Responsive UI"],
+  },
+  {
+    id: "meal-finder",
+    number: "06",
+    category: "Web Application",
+    title: "Meal Finder",
+    summary: "Recipe discovery interface with ingredient breakdowns and step-by-step preparation flows.",
+    tags: ["React.js", "Recipe API", "UI Design"],
+  },
+  {
+    id: "rn-developer-platform",
+    number: "07",
+    category: "Web Platform",
+    title: "RN Developer Web Platform",
+    summary: "Next.js App Router multi-page site with JSON-LD structured data, Firestore idempotency, and dual dispatch.",
+    tags: ["Next.js", "TypeScript", "Firestore"],
+  },
+];
 
 export default function WorkSection() {
   return (
-    <section id="work" className="border-t" style={{ borderColor: "var(--line)" }}>
-      <div className="mx-auto max-w-[64rem] px-6 pt-20 md:px-10 md:pt-28">
-        <div className="reveal flex items-end justify-between gap-6">
-          <h2 className="font-serif text-3xl md:text-4xl" style={{ color: "var(--fg)" }}>
-            Selected work
-          </h2>
-          <p className="hidden font-mono text-sm md:block" style={{ color: "var(--fg-soft)" }}>
-            7 projects
-          </p>
-        </div>
-        <p className="reveal mt-4 max-w-[38rem]" style={{ color: "var(--fg-soft)" }}>
-          Keep scrolling — each project pins at the top before the next one slides over it.
-        </p>
-      </div>
-
-      <div className="mx-auto max-w-[64rem] px-6 pb-24 pt-12 md:px-10 md:pb-32">
-        {/* Project 1: EarnPro */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 1,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              MOBILE APP · 01
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              01
-            </span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="12" cy="18" r="0.9" fill="currentColor" />
-              </svg>
-            </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Solo build
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Cross-platform
-              </li>
-            </ul>
-          </div>
-
+    <section
+      id="work"
+      className="border-b"
+      style={{
+        borderColor: "var(--line)",
+        backgroundColor: "var(--bg-deep)",
+      }}
+    >
+      <div className="mx-auto max-w-[76rem] px-4 py-16 sm:px-6 md:px-10 md:py-24">
+        <div className="reveal flex flex-col justify-between gap-6 border-b pb-8 md:flex-row md:items-end" style={{ borderColor: "var(--line)" }}>
           <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
+            <p className="font-mono text-xs uppercase tracking-[0.16em]" style={{ color: "var(--accent)" }}>
+              Selected Work · 07 Shipped Builds
             </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
+            <h2
+              className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl md:text-[2.65rem]"
+              style={{ color: "var(--fg)" }}
             >
-              EarnPro
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              A React Native app for a premium earning &amp; rewards experience — reusable UI,
-              navigation, haptics, and smooth transitions.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                React Native
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Firebase
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
+              Real software built from scratch
+            </h2>
           </div>
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-2 font-mono text-xs font-medium transition-opacity hover:opacity-80 shrink-0"
+            style={{ color: "var(--accent)" }}
+          >
+            Inspect complete technical archive →
+          </Link>
         </div>
 
-        {/* Project 2: SmartAlarm */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 2,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              MOBILE APP · 02
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              02
-            </span>
-          </div>
+        {/* Flagship 01: EarnPro */}
+        <article className="reveal mt-10 rounded-xl border p-6 sm:p-8 lg:p-10 surface-card">
+          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <EarnProVisual />
 
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="12" cy="18" r="0.9" fill="currentColor" />
-              </svg>
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent)" }}>
+                  01
+                </span>
+                <span className="h-px w-5" style={{ backgroundColor: "var(--line-strong)" }} />
+                <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--fg-soft)" }}>
+                  Mobile Application
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-serif text-3xl font-medium sm:text-4xl" style={{ color: "var(--fg)" }}>
+                EarnPro
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base leading-[1.7]" style={{ color: "var(--fg-soft)" }}>
+                A React Native rewards and task application engineered around reusable UI primitives,
+                responsive navigation transitions, device haptic feedback, and cloud-synced user state
+                backed by Firebase.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["React Native", "Firebase", "Mobile UI", "Haptics"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
+                    style={{
+                      borderColor: "var(--line-strong)",
+                      backgroundColor: "var(--bg-deep)",
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 border-t pt-5" style={{ borderColor: "var(--line)" }}>
+                <Link
+                  href="/portfolio#earnpro"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-medium transition-opacity hover:opacity-80"
+                  style={{ color: "var(--accent)" }}
+                >
+                  Read technical breakdown <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Native Android
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Background tasks
-              </li>
-            </ul>
           </div>
+        </article>
 
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
-            </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              SmartAlarm
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              An Android alarm app using Kotlin AlarmManager and Notifee — native integration,
-              notifications, and persistent state.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Kotlin
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Notifee
-              </span>
+        {/* Flagship 02: SmartAlarm */}
+        <article className="reveal reveal-delay-1 mt-5 rounded-xl border p-6 sm:p-8 lg:p-10 surface-card">
+          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div className="order-2 lg:order-1">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent)" }}>
+                  02
+                </span>
+                <span className="h-px w-5" style={{ backgroundColor: "var(--line-strong)" }} />
+                <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--fg-soft)" }}>
+                  Native Android Utility
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-serif text-3xl font-medium sm:text-4xl" style={{ color: "var(--fg)" }}>
+                SmartAlarm
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base leading-[1.7]" style={{ color: "var(--fg-soft)" }}>
+                A native Android alarm system leveraging Kotlin, Android AlarmManager, and Notifee
+                foreground channels — built to handle strict OS power policies, background scheduling,
+                and persistent trigger state reliably.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["Kotlin", "Android SDK", "AlarmManager", "Notifee"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
+                    style={{
+                      borderColor: "var(--line-strong)",
+                      backgroundColor: "var(--bg-deep)",
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 border-t pt-5" style={{ borderColor: "var(--line)" }}>
+                <Link
+                  href="/portfolio#smartalarm"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-medium transition-opacity hover:opacity-80"
+                  style={{ color: "var(--accent)" }}
+                >
+                  Read technical breakdown <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
 
-        {/* Project 3: E-Commerce Cart */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 3,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              WEB APP · 03
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              03
-            </span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="5.2" cy="6.5" r=".6" fill="currentColor" />
-                <circle cx="7.2" cy="6.5" r=".6" fill="currentColor" />
-              </svg>
+            <div className="order-1 lg:order-2">
+              <SmartAlarmVisual />
             </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Cart logic
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Responsive UI
-              </li>
-            </ul>
           </div>
+        </article>
 
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
+        {/* Builds 03–07: Engineering Ledger */}
+        <div className="reveal mt-10">
+          <div className="mb-4 flex items-center justify-between">
+            <p className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--fg-soft)" }}>
+              Additional Verified Builds (03 — 07)
             </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              E-Commerce Cart
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              A React shopping app with cart state management, live updates, and a responsive UI.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                React.js
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                JavaScript
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
-
-        {/* Project 4: Employee Management */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 4,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              WEB APP · 04
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              04
+            <span className="hidden font-mono text-[11px] sm:inline" style={{ color: "var(--fg-soft)" }}>
+              Web Software &amp; Internal Tools
             </span>
           </div>
 
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="5.2" cy="6.5" r=".6" fill="currentColor" />
-                <circle cx="7.2" cy="6.5" r=".6" fill="currentColor" />
-              </svg>
-            </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Auth &amp; roles
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Live database
-              </li>
-            </ul>
-          </div>
+          <div
+            className="divide-y rounded-xl border"
+            style={{
+              borderColor: "var(--line)",
+              backgroundColor: "var(--bg-soft)",
+            }}
+          >
+            {ledgerProjects.map((project) => (
+              <Link
+                key={project.id}
+                href={`/portfolio#${project.id}`}
+                className="group grid gap-3 p-5 transition-colors hover:bg-[var(--surface)] md:grid-cols-[3rem_14rem_1fr_auto] md:items-center md:gap-6"
+              >
+                <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent)" }}>
+                  {project.number}
+                </span>
 
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
-            </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              Employee Management
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              A React and Firebase based system for managing employee records.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                React.js
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Firebase
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
+                <div className="min-w-0">
+                  <h3 className="font-serif text-lg font-medium transition-colors group-hover:text-[var(--accent)]" style={{ color: "var(--fg)" }}>
+                    {project.title}
+                  </h3>
+                  <p className="font-mono text-[11px]" style={{ color: "var(--fg-soft)" }}>
+                    {project.category}
+                  </p>
+                </div>
 
-        {/* Project 5: Movie Browser */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 5,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              WEB APP · 05
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              05
-            </span>
-          </div>
+                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
+                  {project.summary}
+                </p>
 
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="5.2" cy="6.5" r=".6" fill="currentColor" />
-                <circle cx="7.2" cy="6.5" r=".6" fill="currentColor" />
-              </svg>
-            </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                API integration
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Search &amp; filter
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
-            </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              Movie Browser
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              A clean movie discovery app built with React, focused on browsing without friction.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                React.js
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
-
-        {/* Project 6: Meal Finder */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 6,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              WEB APP · 06
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              06
-            </span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="5.2" cy="6.5" r=".6" fill="currentColor" />
-                <circle cx="7.2" cy="6.5" r=".6" fill="currentColor" />
-              </svg>
-            </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Recipe API
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Fast search
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
-            </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              Meal Finder
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              A React app for discovering meals and recipes.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                React.js
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
-
-        {/* Project 7: This Portfolio */}
-        <div
-          className="stack-card"
-          style={{
-            zIndex: 7,
-            background: "linear-gradient(155deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 85%, var(--bg)) 100%)",
-            borderColor: "var(--line)",
-            boxShadow: "0 20px 45px -15px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
-          }}
-        >
-          <div className="flex items-start justify-between">
-            <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--accent)", backgroundColor: "var(--bg-soft)" }}>
-              WEB APP · 07
-            </span>
-            <span className="stack-index select-none" style={{ color: "var(--fg)", opacity: 0.15 }}>
-              07
-            </span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-center gap-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div style={{ color: "var(--accent)", opacity: 0.75 }}>
-              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M2.5 8.5h19" stroke="currentColor" strokeWidth="1.4" />
-                <circle cx="5.2" cy="6.5" r=".6" fill="currentColor" />
-                <circle cx="7.2" cy="6.5" r=".6" fill="currentColor" />
-              </svg>
-            </div>
-            <ul className="space-y-2 text-sm sm:text-right" style={{ color: "var(--fg-soft)" }}>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Fully custom
-              </li>
-              <li className="flex items-center gap-2 sm:justify-end">
-                <span className="h-1 w-1 rounded-full" style={{ background: "var(--accent)" }} />
-                Hand-built
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="stack-eyebrow" style={{ color: "var(--accent)" }}>
-              Featured Build
-            </p>
-            <h3
-              className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl"
-              style={{ color: "var(--fg)", letterSpacing: "-0.02em" }}
-            >
-              This Portfolio
-            </h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-              The official RN Developer website presenting the business and its digital products.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Next.js
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                TypeScript
-              </span>
-              <span className="stack-tag" style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-soft)" }}>
-                Tailwind CSS
-              </span>
-            </div>
-            <div className="stack-divider mt-7" style={{ background: "var(--accent)" }} />
-          </div>
-        </div>
-
-        {/* Portfolio Page Link Banner */}
-        <div
-          className="reveal mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border p-6 sm:p-8 text-center sm:text-left"
-          style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
-        >
-          <div>
-            <h3 className="font-serif text-xl sm:text-2xl" style={{ color: "var(--fg)" }}>
-              Want to see detailed technical highlights of all projects?
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed max-w-xl" style={{ color: "var(--fg-soft)" }}>
-              Explore our dedicated portfolio page featuring architectural breakdowns of mobile apps, Kotlin background utilities, and responsive web platforms.
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <Link
-              href="/portfolio"
-              className="btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium"
-              style={{ color: "var(--bg)" }}
-            >
-              Explore Full Portfolio →
-            </Link>
+                <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                  {project.tags.slice(0, 2).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border px-2 py-0.5 font-mono text-[10px]"
+                      style={{
+                        borderColor: "var(--line)",
+                        backgroundColor: "var(--bg-deep)",
+                        color: "var(--fg-soft)",
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  <span
+                    className="ml-1 font-mono text-xs transition-transform group-hover:translate-x-1"
+                    style={{ color: "var(--accent)" }}
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

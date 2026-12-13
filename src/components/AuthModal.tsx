@@ -14,7 +14,6 @@ export default function AuthModal() {
     closeAuth();
   }, [closeAuth]);
 
-  // Focus management & overflow control
   useEffect(() => {
     if (isAuthOpen) {
       document.documentElement.style.overflow = "hidden";
@@ -26,7 +25,6 @@ export default function AuthModal() {
     };
   }, [isAuthOpen]);
 
-  // Keyboard navigation (Escape key closes modal)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isAuthOpen) {
@@ -53,15 +51,7 @@ export default function AuthModal() {
   };
 
   if (!isAuthOpen) {
-    return (
-      <div
-        id="authModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="authTitle"
-        className="hidden"
-      />
-    );
+    return null;
   }
 
   return (
@@ -70,7 +60,6 @@ export default function AuthModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="authTitle"
-      className="open"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           handleClose();
@@ -78,19 +67,19 @@ export default function AuthModal() {
       }}
     >
       <div
-        className="auth-panel relative rounded-3xl border p-7 sm:p-8"
+        className="auth-panel relative rounded-xl border p-7 sm:p-8"
         style={{
-          borderColor: "var(--line)",
-          background: "var(--bg-soft)",
-          boxShadow: "0 40px 90px -30px rgba(0,0,0,.6)",
+          borderColor: "var(--line-strong)",
+          backgroundColor: "var(--bg-soft)",
+          boxShadow: "0 30px 70px -20px rgba(0, 0, 0, 0.7)",
         }}
       >
         <button
           id="authClose"
           type="button"
-          aria-label="Close"
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border text-sm transition-colors hover:opacity-100 cursor-pointer"
-          style={{ borderColor: "var(--line)", color: "var(--fg-soft)" }}
+          aria-label="Close sign-in dialog"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border text-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+          style={{ borderColor: "var(--line-strong)", color: "var(--fg-soft)" }}
           onClick={handleClose}
         >
           ✕
@@ -100,12 +89,12 @@ export default function AuthModal() {
           RN Developer
         </p>
 
-        <h2 id="authTitle" className="mt-2 font-serif text-3xl" style={{ color: "var(--fg)" }}>
+        <h2 id="authTitle" className="mt-2 font-serif text-3xl font-medium" style={{ color: "var(--fg)" }}>
           Sign in
         </h2>
 
         <p id="authSub" className="mt-2 text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-          Sign in with your Google account to access your profile and saved sessions.
+          Sign in with your Google account to access your profile and prefill project inquiries.
         </p>
 
         <div className="mt-8 space-y-4">
@@ -114,12 +103,8 @@ export default function AuthModal() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-3 rounded-full border px-6 py-3.5 text-sm font-medium transition-all hover:bg-[var(--line)] cursor-pointer disabled:opacity-50"
-            style={{
-              borderColor: "var(--line)",
-              background: "var(--bg)",
-              color: "var(--fg)",
-            }}
+            className="btn-secondary flex w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm cursor-pointer disabled:opacity-50"
+            style={{ backgroundColor: "var(--surface)" }}
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -143,17 +128,17 @@ export default function AuthModal() {
           </button>
 
           {error && (
-            <p id="authError" className="text-xs text-center" style={{ color: "#E2694A" }} role="alert">
+            <p id="authError" className="text-xs text-center text-red-400" role="alert">
               {error}
             </p>
           )}
         </div>
 
         <p
-          className="mt-8 text-center text-[11px] leading-relaxed"
+          className="mt-7 text-center text-[11px] leading-relaxed"
           style={{ color: "var(--fg-soft)" }}
         >
-          Secure account authentication and profile access.
+          Secure account authentication and session management.
         </p>
       </div>
     </div>

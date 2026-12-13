@@ -180,24 +180,38 @@ export default function ContactForm() {
         >
           Project Type <span className="text-[11px] opacity-70">(optional)</span>
         </label>
-        <select
-          id="cf-project-type"
-          name="projectType"
-          value={projectType}
-          onChange={(e) => setProjectType(e.target.value)}
-          disabled={submitting}
-          className="field w-full rounded-lg px-4 py-3 text-sm outline-none cursor-pointer"
-          style={{ backgroundColor: "var(--bg-soft)", color: "var(--fg)" }}
-        >
-          <option value="">Select a project type (optional)</option>
-          <option value="Android App Development">Android App Development</option>
-          <option value="Mobile App Development">Mobile App Development</option>
-          <option value="Game Development">Game Development</option>
-          <option value="Google Play Console Publishing">Google Play Console Publishing</option>
-          <option value="Website Design & Development">Website Design & Development</option>
-          <option value="Custom Software Development">Custom Software Development</option>
-          <option value="Other Technical Inquiry">Other Technical Inquiry</option>
-        </select>
+        <div className="relative">
+          <select
+            id="cf-project-type"
+            name="projectType"
+            value={projectType}
+            onChange={(e) => setProjectType(e.target.value)}
+            disabled={submitting}
+            className="field w-full appearance-none rounded-lg py-3 pl-4 pr-10 text-sm outline-none cursor-pointer"
+          >
+            <option value="">Select a project type (optional)</option>
+            <option value="Android App Development">Android App Development</option>
+            <option value="Mobile App Development">Mobile App Development</option>
+            <option value="Game Development">Game Development</option>
+            <option value="Google Play Console Publishing">Google Play Console Publishing</option>
+            <option value="Website Design & Development">Website Design & Development</option>
+            <option value="Custom Software Development">Custom Software Development</option>
+            <option value="Other Technical Inquiry">Other Technical Inquiry</option>
+          </select>
+          <svg
+            className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+            style={{ color: "var(--accent)" }}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
       </div>
 
       <div>
@@ -222,22 +236,31 @@ export default function ContactForm() {
       </div>
 
       {feedback && (
-        <p
+        <div
           id="cf-feedback"
-          className="text-xs"
-          style={{ color: feedback.type === "success" ? "#4ADE80" : "#E2694A" }}
+          className="rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"
+          style={{
+            borderColor:
+              feedback.type === "success"
+                ? "rgba(74, 222, 128, 0.35)"
+                : "rgba(239, 68, 68, 0.4)",
+            backgroundColor:
+              feedback.type === "success"
+                ? "rgba(74, 222, 128, 0.08)"
+                : "rgba(239, 68, 68, 0.08)",
+            color: feedback.type === "success" ? "#22C55E" : "#EF4444",
+          }}
           role={feedback.type === "error" ? "alert" : "status"}
         >
           {feedback.text}
-        </p>
+        </div>
       )}
 
       <button
         id="cf-submit"
         type="submit"
         disabled={submitting}
-        className="btn-primary w-full rounded-full px-6 py-3.5 text-sm font-medium cursor-pointer transition-opacity disabled:opacity-50"
-        style={{ color: "var(--bg)" }}
+        className="btn-primary w-full rounded-full px-6 py-3.5 text-sm cursor-pointer disabled:opacity-50"
       >
         {submitting ? "Sending..." : "Send Project Inquiry"}
       </button>

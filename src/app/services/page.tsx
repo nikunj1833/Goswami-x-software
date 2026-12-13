@@ -16,12 +16,14 @@ export const metadata: Metadata = {
     description:
       "Explore software development services by RN Developer: Android app development, mobile apps, casual games, Play Store publishing guidance, websites, and custom tools.",
     siteName: "RN Developer",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "RN Developer Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Services — Android Apps, Game Development & Software | RN Developer",
     description:
       "Explore software development services by RN Developer: Android app development, mobile apps, casual games, Play Store publishing guidance, websites, and custom tools.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -129,8 +131,8 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
       />
 
-      <main className="relative z-[2] min-h-screen pt-28 pb-20">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <main className="relative z-[2] min-h-screen pt-24 sm:pt-28 pb-20">
+        <div className="mx-auto max-w-[76rem] px-4 sm:px-6 md:px-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
@@ -157,15 +159,33 @@ export default function ServicesPage() {
               From initial Android app engineering and casual games to custom web platforms and Google Play Console release preparation,
               RN Developer provides end-to-end technical execution with direct communication and transparent delivery.
             </p>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {[
+                { id: "android-app-development", label: "01 · Android Apps" },
+                { id: "game-development", label: "02 · 2D Games" },
+                { id: "play-store-support", label: "03 · Play Console" },
+                { id: "website-development", label: "04 · Web Platforms" },
+                { id: "custom-software", label: "05 · Custom Software" },
+                { id: "app-maintenance", label: "06 · Maintenance" },
+              ].map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)", color: "var(--fg-soft)" }}
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
           </header>
 
           {/* Services Stack */}
-          <div className="space-y-12">
-            {/* Service A: Android App Development */}
+          <div className="space-y-8">
+            {/* Service A: Android App Development (Elevated Core Split) */}
             <article
               id="android-app-development"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -239,7 +259,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   Native Kotlin · Cross-Platform React Native
                 </span>
@@ -254,11 +274,12 @@ export default function ServicesPage() {
               </div>
             </article>
 
+            {/* Service B & C: Paired Specialist Row on Desktop */}
+            <div className="grid gap-6 lg:grid-cols-2">
             {/* Service B: Game Development */}
             <article
               id="game-development"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -324,7 +345,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   2D Gameplay · Performance Focused
                 </span>
@@ -342,8 +363,7 @@ export default function ServicesPage() {
             {/* Service C: Google Play Store Publishing Support */}
             <article
               id="play-store-support"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -428,7 +448,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   Technical Guidance · Policy Compliance
                 </span>
@@ -442,12 +462,12 @@ export default function ServicesPage() {
                 </Link>
               </div>
             </article>
+            </div>
 
-            {/* Service D: Website Design & Development */}
+            {/* Service D: Website Design & Development (Elevated Split) */}
             <article
               id="website-development"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -513,7 +533,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   Responsive · Fast · SEO-Optimized
                 </span>
@@ -528,11 +548,11 @@ export default function ServicesPage() {
               </div>
             </article>
 
+            <div className="grid gap-6 lg:grid-cols-2">
             {/* Service E: Custom Software Development */}
             <article
               id="custom-software"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -598,7 +618,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   Tailored Workflows · Full Code Ownership
                 </span>
@@ -616,8 +636,7 @@ export default function ServicesPage() {
             {/* Service F: App Maintenance & Updates */}
             <article
               id="app-maintenance"
-              className="rounded-2xl border p-7 sm:p-10 transition-colors"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -683,7 +702,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5" style={{ borderColor: "var(--line)" }}>
                 <span className="text-xs font-mono" style={{ color: "var(--fg-soft)" }}>
                   Target API Updates · Bug Resolution
                 </span>
@@ -697,14 +716,15 @@ export default function ServicesPage() {
                 </Link>
               </div>
             </article>
+            </div>
           </div>
 
           {/* Bottom CTA */}
           <section
-            className="mt-14 rounded-2xl border p-8 sm:p-12 text-center"
+            className="mt-12 rounded-xl border p-8 sm:p-12 text-center"
             style={{
-              borderColor: "var(--line)",
-              background: "linear-gradient(155deg, var(--bg-soft), var(--surface))",
+              borderColor: "var(--line-strong)",
+              backgroundColor: "var(--bg-soft)",
             }}
           >
             <h2 className="font-serif text-3xl sm:text-4xl" style={{ color: "var(--fg)" }}>
@@ -717,16 +737,14 @@ export default function ServicesPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
-                style={{ color: "var(--bg)" }}
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
               >
                 Discuss Your Requirements
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:opacity-100"
-                style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+                className="btn-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
               >
                 View Selected Work
               </Link>

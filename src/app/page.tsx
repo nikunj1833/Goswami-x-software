@@ -1,30 +1,22 @@
 import HeroSection from "@/components/HeroSection";
-import StatsSection from "@/components/StatsSection";
+import WorkSection from "@/components/WorkSection";
 import ServicesSection from "@/components/ServicesSection";
 import ApproachSection from "@/components/ApproachSection";
-import WorkSection from "@/components/WorkSection";
 import TechStackSection from "@/components/TechStackSection";
 import AboutSection from "@/components/AboutSection";
-import ComparisonSection from "@/components/ComparisonSection";
-import JourneySection from "@/components/JourneySection";
 import FAQSection from "@/components/FAQSection";
-import CTASection from "@/components/CTASection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <main className="relative z-[2] pt-24">
+    <main className="relative z-[2] pt-16 sm:pt-[4.25rem]">
       <HeroSection />
-      <StatsSection />
+      <WorkSection />
       <ServicesSection />
       <ApproachSection />
-      <WorkSection />
       <TechStackSection />
       <AboutSection />
-      <ComparisonSection />
-      <JourneySection />
       <FAQSection />
-      <CTASection />
       <ContactSection />
     </main>
   );

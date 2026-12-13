@@ -1,103 +1,95 @@
+const workflowSteps = [
+  {
+    step: "01",
+    phase: "Discovery & Spec",
+    detail: "Align on target devices, core features, data models, and realistic delivery milestones.",
+  },
+  {
+    step: "02",
+    phase: "Architecture & UI",
+    detail: "Design responsive screen states, component hierarchies, and reliable navigation flows.",
+  },
+  {
+    step: "03",
+    phase: "Direct Build",
+    detail: "Hand-write clean, modular Kotlin, React Native, or TypeScript without template bloat.",
+  },
+  {
+    step: "04",
+    phase: "Device & Native QA",
+    detail: "Inspect performance, edge cases, and native Android behavior via ADB and Android Studio.",
+  },
+  {
+    step: "05",
+    phase: "Release & Handoff",
+    detail: "Deliver source code, signed AAB builds, Play Console policy guidance, or live deployments.",
+  },
+];
+
 export default function ApproachSection() {
   return (
     <section
       id="approach"
-      className="relative overflow-hidden border-t"
-      style={{ borderColor: "var(--line)" }}
+      className="border-b"
+      style={{
+        borderColor: "var(--line)",
+        backgroundColor: "var(--bg-soft)",
+      }}
     >
-      <div className="glow -left-40 top-10 opacity-50" />
-
-      <div className="relative mx-auto max-w-[72rem] px-6 py-20 md:px-10 md:py-28">
-        <h2 className="reveal font-serif text-3xl md:text-4xl" style={{ color: "var(--fg)" }}>
-          How I work
-        </h2>
-        <p className="reveal mt-4 max-w-[38rem]" style={{ color: "var(--fg-soft)" }}>
-          A few things that shape every project I build.
-        </p>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          <div className="reveal card-frame">
-            <div
-              className="card-inner relative h-full overflow-hidden rounded-2xl border p-7 transition-all duration-300 hover:border-[var(--accent)]"
-              style={{
-                borderColor: "var(--line)",
-                background: "linear-gradient(155deg, var(--surface) 0%, var(--bg-soft) 100%)",
-              }}
+      <div className="mx-auto max-w-[76rem] px-4 py-16 sm:px-6 md:px-10 md:py-24">
+        <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.16em]" style={{ color: "var(--accent)" }}>
+              Engineering Workflow
+            </p>
+            <h2
+              className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl"
+              style={{ color: "var(--fg)" }}
             >
-              <span
-                className="pointer-events-none absolute -right-1 -top-4 font-serif text-7xl italic select-none"
-                style={{ color: "var(--accent)", opacity: 0.16 }}
-              >
-                01
-              </span>
-              <span
-                className="stack-divider block"
-                style={{ background: "var(--accent)", width: "2.5rem", opacity: 1 }}
-              />
-              <h3 className="mt-5 font-serif text-xl" style={{ color: "var(--fg)" }}>
-                Real projects, not templates
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-                Everything here is something I designed and built myself, end to end — not a copied
-                template or tutorial clone.
-              </p>
-            </div>
+              Structured delivery from spec to store release
+            </h2>
           </div>
+          <p className="max-w-md text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
+            A disciplined five-stage lifecycle designed for predictable milestones and maintainable codebases.
+          </p>
+        </div>
 
-          <div className="reveal reveal-delay-1 card-frame">
-            <div
-              className="card-inner relative h-full overflow-hidden rounded-2xl border p-7 transition-all duration-300 hover:border-[var(--accent)]"
-              style={{
-                borderColor: "var(--line)",
-                background: "linear-gradient(155deg, var(--surface) 0%, var(--bg-soft) 100%)",
-              }}
-            >
-              <span
-                className="pointer-events-none absolute -right-1 -top-4 font-serif text-7xl italic select-none"
-                style={{ color: "var(--accent)", opacity: 0.16 }}
+        {/* Connected Horizontal Pipeline (Desktop) / Vertical Rail (Mobile) */}
+        <div className="reveal mt-12">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {workflowSteps.map((item, idx) => (
+              <div
+                key={item.step}
+                className="relative flex flex-col border-l pl-5 lg:border-l-0 lg:pl-0"
+                style={{ borderColor: "var(--line-strong)" }}
               >
-                02
-              </span>
-              <span
-                className="stack-divider block"
-                style={{ background: "var(--accent)", width: "2.5rem", opacity: 1 }}
-              />
-              <h3 className="mt-5 font-serif text-xl" style={{ color: "var(--fg)" }}>
-                AI-assisted, human-led
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-                I use AI tools to move faster and learn deeper — but every decision, debug, and
-                design choice is mine.
-              </p>
-            </div>
-          </div>
-
-          <div className="reveal reveal-delay-2 card-frame">
-            <div
-              className="card-inner relative h-full overflow-hidden rounded-2xl border p-7 transition-all duration-300 hover:border-[var(--accent)]"
-              style={{
-                borderColor: "var(--line)",
-                background: "linear-gradient(155deg, var(--surface) 0%, var(--bg-soft) 100%)",
-              }}
-            >
-              <span
-                className="pointer-events-none absolute -right-1 -top-4 font-serif text-7xl italic select-none"
-                style={{ color: "var(--accent)", opacity: 0.16 }}
-              >
-                03
-              </span>
-              <span
-                className="stack-divider block"
-                style={{ background: "var(--accent)", width: "2.5rem", opacity: 1 }}
-              />
-              <h3 className="mt-5 font-serif text-xl" style={{ color: "var(--fg)" }}>
-                Direct communication
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--fg-soft)" }}>
-                No account managers, no ticket queues — you work directly with me from the first
-                message to final delivery.
-              </p>
-            </div>
+                <div className="flex items-center">
+                  <span
+                    className="relative z-[1] inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold"
+                    style={{
+                      backgroundColor: "var(--bg-deep)",
+                      borderColor: "var(--accent)",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    {item.step}
+                  </span>
+                  {idx < workflowSteps.length - 1 && (
+                    <span
+                      className="ml-3 hidden h-px flex-1 lg:block"
+                      style={{ backgroundColor: "var(--line-strong)" }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <h3 className="mt-4 font-serif text-lg font-medium" style={{ color: "var(--fg)" }}>
+                  {item.phase}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--fg-soft)" }}>
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

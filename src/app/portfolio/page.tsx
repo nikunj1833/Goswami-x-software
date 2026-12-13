@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EarnProVisual, SmartAlarmVisual } from "@/components/ProductVisuals";
 
 export const metadata: Metadata = {
   title: "Portfolio — Android Apps, Mobile & Web Projects | RN Developer",
@@ -16,12 +17,14 @@ export const metadata: Metadata = {
     description:
       "Explore verified software projects engineered by RN Developer: Android apps, Kotlin background systems, React Native mobile solutions, and responsive web applications.",
     siteName: "RN Developer",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "RN Developer Portfolio" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Portfolio — Android Apps, Mobile & Web Projects | RN Developer",
     description:
       "Explore verified software projects engineered by RN Developer: Android apps, Kotlin background systems, React Native mobile solutions, and responsive web applications.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -159,8 +162,8 @@ export default function PortfolioPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      <main className="relative z-[2] min-h-screen pt-28 pb-20">
-        <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <main className="relative z-[2] min-h-screen pt-24 sm:pt-28 pb-20">
+        <div className="mx-auto max-w-[76rem] px-4 sm:px-6 md:px-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
@@ -185,20 +188,91 @@ export default function PortfolioPage() {
             </h1>
             <p className="mt-5 text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: "var(--fg-soft)" }}>
               A curated look at software solutions we have engineered. Each project reflects genuine code,
-              practical architecture, and attention to performance—built without copied templates.
+              practical architecture, and attention to performance — built without copied templates.
             </p>
+            <div className="mt-7 flex flex-wrap gap-2">
+              {projects.map((p) => (
+                <a
+                  key={p.id}
+                  href={`#${p.id}`}
+                  className="rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)", color: "var(--fg-soft)" }}
+                >
+                  {p.number} · {p.title}
+                </a>
+              ))}
+            </div>
           </header>
 
-          {/* Projects Grid */}
-          <div className="grid gap-8 md:grid-cols-2">
-            {projects.map((project) => (
+          {/* Flagship Mobile & Native Projects (01 - 02) */}
+          <div className="space-y-6">
+            {projects.slice(0, 2).map((project, idx) => (
               <article
+                id={project.id}
                 key={project.id}
-                className="rounded-2xl border p-7 sm:p-8 flex flex-col justify-between transition-all"
-                style={{
-                  backgroundColor: "var(--bg-soft)",
-                  borderColor: "var(--line)",
-                }}
+                className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-8 lg:p-10"
+              >
+                <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+                  <div className={idx === 1 ? "lg:order-1" : "lg:order-2"}>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                        {project.number} · {project.category}
+                      </span>
+                      <span className="font-mono text-[11px]" style={{ color: "var(--fg-soft)" }}>
+                        Flagship Build
+                      </span>
+                    </div>
+
+                    <h2 className="mt-3 font-serif text-3xl font-medium sm:text-4xl" style={{ color: "var(--fg)" }}>
+                      {project.title}
+                    </h2>
+
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: "var(--fg-soft)" }}>
+                      {project.description}
+                    </p>
+
+                    <div className="mt-5 border-t pt-4" style={{ borderColor: "var(--line)" }}>
+                      <h3 className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                        Technical Highlights
+                      </h3>
+                      <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm" style={{ color: "var(--fg-soft)" }}>
+                        {project.highlights.map((h, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
+                          style={{ borderColor: "var(--line-strong)", color: "var(--fg)", backgroundColor: "var(--bg-deep)" }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className={idx === 1 ? "lg:order-2" : "lg:order-1"}>
+                    {project.id === "earnpro" ? <EarnProVisual /> : <SmartAlarmVisual />}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Web & Custom Platform Archive (03 - 07) */}
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {projects.slice(2).map((project) => (
+              <article
+                id={project.id}
+                key={project.id}
+                className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -223,8 +297,8 @@ export default function PortfolioPage() {
                       Technical Highlights
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-xs" style={{ color: "var(--fg-soft)" }}>
-                      {project.highlights.map((h, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
+                      {project.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-2">
                           <span className="mt-1 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
                           <span>{h}</span>
                         </li>
@@ -237,8 +311,8 @@ export default function PortfolioPage() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
-                      style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--surface)" }}
+                      className="rounded-md border px-2.5 py-0.5 font-mono text-[11px]"
+                      style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-deep)" }}
                     >
                       {tag}
                     </span>
@@ -250,9 +324,9 @@ export default function PortfolioPage() {
 
           {/* Transparent Notice */}
           <section
-            className="mt-12 rounded-2xl border p-6 text-xs sm:text-sm leading-relaxed"
+            className="mt-10 rounded-xl border p-6 text-xs sm:text-sm leading-relaxed"
             style={{
-              backgroundColor: "var(--surface)",
+              backgroundColor: "var(--bg-deep)",
               borderColor: "var(--line)",
               color: "var(--fg-soft)",
             }}
@@ -265,10 +339,10 @@ export default function PortfolioPage() {
 
           {/* Bottom CTA */}
           <section
-            className="mt-12 rounded-2xl border p-8 sm:p-12 text-center"
+            className="mt-10 rounded-xl border p-8 sm:p-12 text-center"
             style={{
-              borderColor: "var(--line)",
-              background: "linear-gradient(155deg, var(--bg-soft), var(--surface))",
+              borderColor: "var(--line-strong)",
+              backgroundColor: "var(--bg-soft)",
             }}
           >
             <h2 className="font-serif text-3xl sm:text-4xl" style={{ color: "var(--fg)" }}>
@@ -280,16 +354,14 @@ export default function PortfolioPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
-                style={{ color: "var(--bg)" }}
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
               >
                 Discuss a Project
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:opacity-100"
-                style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+                className="btn-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
               >
                 View Services &amp; Capabilities
               </Link>
