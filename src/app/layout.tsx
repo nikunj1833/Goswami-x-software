@@ -38,10 +38,7 @@ const siteUrl = rawSiteUrl
   : "https://www.rndeveloper.in";
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0D0F10" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F6F4" },
-  ],
+  themeColor: "#0D0F10",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -126,7 +123,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var saved=localStorage.getItem('ng-theme');if(saved==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`,
+            __html: `(function(){document.documentElement.removeAttribute('data-theme');try{localStorage.removeItem('ng-theme');}catch(e){}})();`,
           }}
         />
         <JsonLd />

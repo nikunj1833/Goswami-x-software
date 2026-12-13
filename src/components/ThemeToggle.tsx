@@ -27,14 +27,8 @@ export default function ThemeToggle() {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     if (isLight) {
       document.documentElement.removeAttribute("data-theme");
-      try {
-        localStorage.setItem("ng-theme", "dark");
-      } catch {}
     } else {
       document.documentElement.setAttribute("data-theme", "light");
-      try {
-        localStorage.setItem("ng-theme", "light");
-      } catch {}
     }
   };
 
