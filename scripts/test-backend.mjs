@@ -585,6 +585,50 @@ async function runTests() {
     }
   });
 
+  await testAsync("src/lib/env.ts getFirebaseClientConfig & runtime fallback normalize quotes/whitespace", async () => {
+    const origPubKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+    const origPubProj = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+    const origSrvKey = process.env.FIREBASE_API_KEY;
+    const origSrvProj = process.env.FIREBASE_PROJECT_ID;
+
+    try {
+      const { getFirebaseClientConfig, getFirebaseRuntimeClientConfig } = await import("../src/lib/env.ts");
+
+      process.env.NEXT_PUBLIC_FIREBASE_API_KEY = '  "test-firebase-web-key-123"\\n  ';
+      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = '  "goswami-x-software"  ';
+      const clientCfg = getFirebaseClientConfig();
+      assert.strictEqual(clientCfg?.apiKey, "test-firebase-web-key-123");
+      assert.strictEqual(clientCfg?.projectId, "goswami-x-software");
+      assert.strictEqual(clientCfg?.authDomain, "goswami-x-software.firebaseapp.com");
+
+      delete process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+      delete process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+      assert.strictEqual(getFirebaseClientConfig(), null);
+
+      process.env.FIREBASE_API_KEY = "test-runtime-web-key-456";
+      process.env.FIREBASE_PROJECT_ID = "goswami-x-software";
+      const runtimeCfg = getFirebaseRuntimeClientConfig();
+      assert.strictEqual(runtimeCfg?.apiKey, "test-runtime-web-key-456");
+      assert.strictEqual(runtimeCfg?.projectId, "goswami-x-software");
+    } finally {
+      if (origPubKey !== undefined) process.env.NEXT_PUBLIC_FIREBASE_API_KEY = origPubKey;
+      else delete process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+      if (origPubProj !== undefined) process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID = origPubProj;
+      else delete process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+      if (origSrvKey !== undefined) process.env.FIREBASE_API_KEY = origSrvKey;
+      else delete process.env.FIREBASE_API_KEY;
+      if (origSrvProj !== undefined) process.env.FIREBASE_PROJECT_ID = origSrvProj;
+      else delete process.env.FIREBASE_PROJECT_ID;
+    }
+  });
+
+  test("src/app/api/auth/config/route.ts never references Admin secrets", () => {
+    const configRouteSrc = fs.readFileSync("src/app/api/auth/config/route.ts", "utf8");
+    assert.strictEqual(configRouteSrc.includes("FIREBASE_PRIVATE_KEY"), false);
+    assert.strictEqual(configRouteSrc.includes("FIREBASE_CLIENT_EMAIL"), false);
+    assert.strictEqual(configRouteSrc.includes("getFirebaseRuntimeClientConfig"), true);
+  });
+
   // --- Group 8: Resend Email & Meta WhatsApp Template Verification ---
   console.log("\nGroup 8: Resend Email & Meta WhatsApp Template Clients");
 

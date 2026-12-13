@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFirebaseServerConfig } from "@/lib/env";
+import { getFirebaseRuntimeClientConfig, getFirebaseServerConfig } from "@/lib/env";
 import { hasFirebaseServerCredentials } from "@/lib/firebase/admin";
 
 export const dynamic = "force-dynamic";
@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const config = getFirebaseServerConfig();
   const hasServerCredentials = hasFirebaseServerCredentials();
+  const clientConfig = getFirebaseRuntimeClientConfig();
 
   return NextResponse.json({
     status: "ok",
@@ -18,6 +19,13 @@ export async function GET() {
       hasPrivateKey: Boolean(config.privateKey),
       clientEmailValid: Boolean(config.clientEmail?.includes("@")),
       privateKeyValid: Boolean(config.privateKey?.includes("BEGIN PRIVATE KEY")),
+      authClient: {
+        configured: Boolean(clientConfig),
+        hasApiKey: Boolean(clientConfig?.apiKey),
+        hasProjectId: Boolean(clientConfig?.projectId),
+        hasAuthDomain: Boolean(clientConfig?.authDomain),
+        hasAppId: Boolean(clientConfig?.appId),
+      },
       keyDiagnostics: {
         length: config.privateKey ? config.privateKey.length : 0,
         startsWithDash: Boolean(config.privateKey?.startsWith("-")),

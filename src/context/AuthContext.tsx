@@ -9,11 +9,13 @@ import React, {
 } from "react";
 import {
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut as firebaseSignOut,
   onAuthStateChanged,
   type User as FirebaseUser,
 } from "firebase/auth";
-import { auth, getClientAuth, getGoogleProvider } from "@/lib/firebase/client";
+import { auth, ensureClientAuth, getClientAuth, getGoogleProvider } from "@/lib/firebase/client";
 
 export interface UserProfile {
   id: string;
@@ -101,90 +103,105 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Listen to Firebase client auth state changes
+  // Listen to Firebase client auth state changes (supports build-time & /api/auth/config fallback)
   useEffect(() => {
-    const currentAuth = auth || getClientAuth();
-    if (!currentAuth) {
-      setTimeout(() => {
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    (async () => {
+      const currentAuth = auth || getClientAuth() || (await ensureClientAuth());
+      if (cancelled) return;
+
+      if (!currentAuth) {
         setLoading(false);
-      }, 0);
-      return;
-    }
-
-    const unsubscribe = onAuthStateChanged(currentAuth, async (firebaseUser: FirebaseUser | null) => {
-      if (firebaseUser) {
-        try {
-          const idToken = await firebaseUser.getIdToken();
-          setTokenCookie(idToken);
-
-          const fallbackName =
-            firebaseUser.displayName ||
-            (firebaseUser.email ? firebaseUser.email.split("@")[0] : "User");
-
-          const clientProfile: UserProfile = {
-            id: firebaseUser.uid,
-            uid: firebaseUser.uid,
-            email: firebaseUser.email || "",
-            displayName: fallbackName,
-            name: fallbackName,
-            photoURL: firebaseUser.photoURL || null,
-            phoneNumber: firebaseUser.phoneNumber || null,
-            createdAt: firebaseUser.metadata.creationTime,
-          };
-
-          setUser(clientProfile);
-
-          // If this session just authenticated via Google (e.g. returning to homepage after redirect/reload)
-          if (
-            typeof window !== "undefined" &&
-            sessionStorage.getItem("login_success_pending") === "true"
-          ) {
-            sessionStorage.removeItem("login_success_pending");
-            triggerLoginToast();
-          }
-
-          // Synchronize with server Admin verification & canonical Firestore document
-          fetch("/api/auth/me", {
-            headers: {
-              Authorization: `Bearer ${idToken}`,
-            },
-          })
-            .then((res) => (res.ok ? res.json() : null))
-            .then((data) => {
-              if (data?.authenticated && data?.user) {
-                setUser((prev) => ({
-                  ...(prev || clientProfile),
-                  id: data.user.uid,
-                  uid: data.user.uid,
-                  email: data.user.email || prev?.email || "",
-                  displayName: data.user.displayName || prev?.displayName || fallbackName,
-                  name: data.user.displayName || prev?.name || fallbackName,
-                  photoURL: data.user.photoURL || prev?.photoURL || null,
-                  phoneNumber: data.user.phoneNumber || prev?.phoneNumber || null,
-                  role: data.user.role,
-                  createdAt: data.user.createdAt || prev?.createdAt,
-                  updatedAt: data.user.updatedAt,
-                }));
-              }
-            })
-            .catch(() => {});
-        } catch (err) {
-          console.warn("[AuthContext] Error retrieving auth token:", err);
-        }
-      } else {
-        setTokenCookie(null);
-        setUser(null);
+        return;
       }
-      setLoading(false);
-    });
 
-    return () => unsubscribe();
+      // Complete any pending Google redirect login (e.g. mobile or popup-blocked fallback)
+      getRedirectResult(currentAuth).catch((redirectErr) => {
+        console.warn("[AuthContext] Redirect sign-in check:", redirectErr?.code || redirectErr);
+      });
+
+      unsubscribe = onAuthStateChanged(currentAuth, async (firebaseUser: FirebaseUser | null) => {
+        if (cancelled) return;
+        if (firebaseUser) {
+          try {
+            const idToken = await firebaseUser.getIdToken();
+            setTokenCookie(idToken);
+
+            const fallbackName =
+              firebaseUser.displayName ||
+              (firebaseUser.email ? firebaseUser.email.split("@")[0] : "User");
+
+            const clientProfile: UserProfile = {
+              id: firebaseUser.uid,
+              uid: firebaseUser.uid,
+              email: firebaseUser.email || "",
+              displayName: fallbackName,
+              name: fallbackName,
+              photoURL: firebaseUser.photoURL || null,
+              phoneNumber: firebaseUser.phoneNumber || null,
+              createdAt: firebaseUser.metadata.creationTime,
+            };
+
+            setUser(clientProfile);
+
+            // If this session just authenticated via Google (e.g. returning to homepage after redirect/reload)
+            if (
+              typeof window !== "undefined" &&
+              sessionStorage.getItem("login_success_pending") === "true"
+            ) {
+              sessionStorage.removeItem("login_success_pending");
+              triggerLoginToast();
+            }
+
+            // Synchronize with server Admin verification & canonical Firestore document
+            fetch("/api/auth/me", {
+              headers: {
+                Authorization: `Bearer ${idToken}`,
+              },
+            })
+              .then((res) => (res.ok ? res.json() : null))
+              .then((data) => {
+                if (!cancelled && data?.authenticated && data?.user) {
+                  setUser((prev) => ({
+                    ...(prev || clientProfile),
+                    id: data.user.uid,
+                    uid: data.user.uid,
+                    email: data.user.email || prev?.email || "",
+                    displayName: data.user.displayName || prev?.displayName || fallbackName,
+                    name: data.user.displayName || prev?.name || fallbackName,
+                    photoURL: data.user.photoURL || prev?.photoURL || null,
+                    phoneNumber: data.user.phoneNumber || prev?.phoneNumber || null,
+                    role: data.user.role,
+                    createdAt: data.user.createdAt || prev?.createdAt,
+                    updatedAt: data.user.updatedAt,
+                  }));
+                }
+              })
+              .catch(() => {});
+          } catch (err) {
+            console.warn("[AuthContext] Error retrieving auth token:", err);
+          }
+        } else {
+          setTokenCookie(null);
+          setUser(null);
+        }
+        setLoading(false);
+      });
+    })();
+
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, [triggerLoginToast]);
 
   const signInWithGoogle = useCallback(async (): Promise<{ error?: string }> => {
-    const activeAuth = auth || getClientAuth();
+    const activeAuth = auth || getClientAuth() || (await ensureClientAuth());
     if (!activeAuth) {
-      const msg = "Firebase Auth is not configured. Missing NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID.";
+      const msg =
+        "Google Sign-In is not configured yet. Please add NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID in Vercel Environment Variables and redeploy.";
       setAuthError(msg);
       return { error: msg };
     }
@@ -243,19 +260,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return {};
     } catch (err: unknown) {
+      if (err && typeof err === "object" && (err as Record<string, unknown>).code === "auth/popup-blocked") {
+        try {
+          const provider = getGoogleProvider();
+          await signInWithRedirect(activeAuth, provider);
+          return {};
+        } catch {
+          if (typeof window !== "undefined") {
+            sessionStorage.removeItem("login_success_pending");
+          }
+          const msg = "Sign-in popup was blocked by browser. Please allow popups for this site.";
+          setAuthError(msg);
+          return { error: msg };
+        }
+      }
+
       if (typeof window !== "undefined") {
         sessionStorage.removeItem("login_success_pending");
       }
       let message = "Failed to sign in with Google. Please try again.";
       if (err && typeof err === "object") {
         const errorObj = err as Record<string, unknown>;
-        if (errorObj.code === "auth/popup-closed-by-user") {
+        if (errorObj.code === "auth/popup-closed-by-user" || errorObj.code === "auth/cancelled-popup-request") {
           return { error: "Google sign-in popup was closed." };
         }
-        if (errorObj.code === "auth/popup-blocked") {
-          message = "Sign-in popup was blocked by browser. Please allow popups for this site.";
-        } else if (errorObj.code === "auth/unauthorized-domain") {
-          message = "This domain is not authorized for Google Sign-In in Firebase Console.";
+        if (errorObj.code === "auth/unauthorized-domain") {
+          message = "This domain is not authorized for Google Sign-In in Firebase Console -> Authentication -> Settings -> Authorized domains.";
+        } else if (errorObj.code === "auth/operation-not-allowed") {
+          message = "Google Sign-In provider is disabled in Firebase Console -> Authentication -> Sign-in method.";
+        } else if (errorObj.code === "auth/invalid-api-key") {
+          message = "Invalid Firebase Web API Key (NEXT_PUBLIC_FIREBASE_API_KEY). Check Vercel environment variables.";
+        } else if (errorObj.code === "auth/network-request-failed") {
+          message = "Network error while contacting Google/Firebase Auth. Please check your connection.";
         } else if (typeof errorObj.message === "string") {
           message = errorObj.message;
         }
