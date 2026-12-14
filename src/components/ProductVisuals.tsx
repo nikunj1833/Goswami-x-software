@@ -1,14 +1,15 @@
 import React from "react";
+import TiltCard3D from "./TiltCard3D";
 
 /**
- * Hero centerpiece: Layered Android device hardware silhouette + technical
- * engineering spec sheet. Strictly uses brand palette (#08090A, #141719, #1B1F21, #F4C542, #F7F7F5).
+ * Hero centerpiece: Layered 2026/27 3D Android device hardware stage + technical
+ * engineering spec stack. Strictly uses brand palette (#08090A, #141719, #1B1F21, #F4C542, #F7F7F5).
  */
 export function HeroStudioVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-[32rem] select-none" aria-hidden="true">
+    <div className="stage-3d relative mx-auto w-full max-w-[32rem] select-none" aria-hidden="true">
       {/* Subtle architectural corner registration marks */}
-      <span className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs" style={{ color: "var(--accent)", opacity: 0.6 }}>
+      <span className="pointer-events-none absolute -left-2 -top-2 font-mono text-xs" style={{ color: "var(--accent)", opacity: 0.65 }}>
         +
       </span>
       <span className="pointer-events-none absolute -right-2 -top-2 font-mono text-xs" style={{ color: "var(--fg-soft)", opacity: 0.45 }}>
@@ -17,39 +18,41 @@ export function HeroStudioVisual() {
       <span className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-xs" style={{ color: "var(--fg-soft)", opacity: 0.45 }}>
         +
       </span>
-      <span className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs" style={{ color: "var(--accent)", opacity: 0.6 }}>
+      <span className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-xs" style={{ color: "var(--accent)", opacity: 0.65 }}>
         +
       </span>
 
-      <div
-        className="relative rounded-xl border p-4 sm:p-6"
+      <TiltCard3D
+        maxTilt={5}
+        className="surface-elevated slab-3d premium-bevel relative rounded-2xl p-4 sm:p-6"
         style={{
           backgroundColor: "var(--bg-deep)",
           borderColor: "var(--line-strong)",
         }}
       >
         {/* Top Engineering Frame Bar */}
-        <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
+        <div className="depth-layer-1 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
+            <span className="dial-pulse h-2 w-2 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "var(--fg-soft)" }}>
-              RN Studio · Architecture Preview
+              RN Studio · 3D Build Matrix
             </span>
           </div>
-          <span className="font-mono text-[10px]" style={{ color: "var(--accent)" }}>
+          <span className="chip-3d rounded px-2 py-0.5 font-mono text-[10px]" style={{ color: "var(--accent)" }}>
             Android + Web
           </span>
         </div>
 
         <div className="mt-5 grid items-center gap-5 sm:grid-cols-[0.95fr_1.05fr]">
-          {/* Left: Physical Android Device Silhouette */}
-          <div className="min-w-0">
+          {/* Left: Physical 3D Elevated Android Device Silhouette */}
+          <div className="ambient-float depth-layer-3 min-w-0">
             <div
-              className="relative mx-auto w-full max-w-[13.5rem] rounded-[1.5rem] border p-3 shadow-2xl"
+              className="relative mx-auto w-full max-w-[13.5rem] rounded-[1.55rem] border p-3"
               style={{
                 backgroundColor: "var(--bg-soft)",
                 borderColor: "var(--line-strong)",
-                boxShadow: "0 24px 50px -18px rgba(0, 0, 0, 0.7)",
+                boxShadow:
+                  "inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.45), 0 28px 55px -16px rgba(0, 0, 0, 0.85)",
               }}
             >
 
@@ -75,12 +78,17 @@ export function HeroStudioVisual() {
                 </div>
               </div>
 
-              {/* Mobile Screen UI: Precision Dial Graphic + Module Card */}
-              <div className="mt-4 flex flex-col items-center">
-                <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+              {/* Mobile Screen UI: Precision Dial Graphic with soft OLED keylight */}
+              <div className="relative mt-4 flex flex-col items-center">
+                <span
+                  className="pointer-events-none absolute top-1 h-20 w-20 rounded-full blur-xl"
+                  style={{ backgroundColor: "rgba(var(--accent-rgb), 0.16)" }}
+                />
+                <svg className="relative" width="96" height="96" viewBox="0 0 96 96" fill="none">
                   <circle cx="48" cy="48" r="40" stroke="var(--line-strong)" strokeWidth="1.5" strokeDasharray="3 4" />
                   <circle cx="48" cy="48" r="30" stroke="var(--line)" strokeWidth="5" />
                   <path
+                    className="stroke-draw"
                     d="M48 18 A30 30 0 1 1 22 63"
                     stroke="var(--accent)"
                     strokeWidth="5"
@@ -122,12 +130,16 @@ export function HeroStudioVisual() {
           </div>
           </div>
 
-          {/* Right: Layered Engineering Artifact Stack */}
-          <div className="min-w-0 space-y-3">
+          {/* Right: Layered 3D Engineering Artifact Stack */}
+          <div className="depth-layer-2 min-w-0 space-y-3">
             {/* Web Platform Frame */}
             <div
-              className="rounded-lg border p-3.5"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="rounded-xl border p-3.5"
+              style={{
+                backgroundColor: "var(--bg-soft)",
+                borderColor: "var(--line-strong)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 24px -14px rgba(0,0,0,0.7)",
+              }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
@@ -156,8 +168,12 @@ export function HeroStudioVisual() {
 
             {/* 2D Game Frame Pacing Vector */}
             <div
-              className="rounded-lg border p-3.5"
-              style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+              className="rounded-xl border p-3.5"
+              style={{
+                backgroundColor: "var(--bg-soft)",
+                borderColor: "var(--line-strong)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 24px -14px rgba(0,0,0,0.7)",
+              }}
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--fg)" }}>
@@ -169,6 +185,7 @@ export function HeroStudioVisual() {
               </div>
               <svg className="mt-2.5 w-full" height="32" viewBox="0 0 200 32" fill="none">
                 <path
+                  className="stroke-draw"
                   d="M2 24 C 30 24, 40 8, 68 8 C 96 8, 106 24, 134 24 C 158 24, 170 10, 198 10"
                   stroke="var(--accent)"
                   strokeWidth="1.75"
@@ -182,8 +199,8 @@ export function HeroStudioVisual() {
 
             {/* Release Packaging Seal */}
             <div
-              className="flex items-center justify-between rounded-lg border px-3.5 py-2.5"
-              style={{ backgroundColor: "var(--surface)", borderColor: "var(--line)" }}
+              className="chip-3d flex items-center justify-between rounded-xl px-3.5 py-2.5"
+              style={{ backgroundColor: "var(--surface)" }}
             >
               <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--fg-soft)" }}>
                 Google Play Console
@@ -194,7 +211,16 @@ export function HeroStudioVisual() {
             </div>
           </div>
         </div>
-      </div>
+
+        {/* Bottom Architectural Telemetry Rail */}
+        <div
+          className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 font-mono text-[9px] uppercase tracking-[0.14em]"
+          style={{ borderColor: "var(--line)", color: "var(--fg-soft)" }}
+        >
+          <span>Kotlin · React Native</span>
+          <span style={{ color: "var(--accent)" }}>Next.js 16 · Production Ready</span>
+        </div>
+      </TiltCard3D>
     </div>
   );
 }
@@ -204,32 +230,38 @@ export function HeroStudioVisual() {
  */
 export function EarnProVisual() {
   return (
-    <div
-      className="relative overflow-hidden rounded-xl border p-5"
-      style={{
-        backgroundColor: "var(--bg-deep)",
-        borderColor: "var(--line-strong)",
-      }}
-      aria-hidden="true"
-    >
-      <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
-        <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--fg-soft)" }}>
-          React Native · Cross-Platform
-        </span>
-        <span className="font-mono text-[10px]" style={{ color: "var(--accent)" }}>
-          Firebase Sync
-        </span>
-      </div>
+    <div className="stage-3d">
+      <div
+        className="slab-3d relative overflow-hidden rounded-xl border p-5"
+        style={{
+          backgroundColor: "var(--bg-deep)",
+          borderColor: "var(--line-strong)",
+        }}
+        aria-hidden="true"
+      >
+        <div className="depth-layer-1 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
+          <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--fg-soft)" }}>
+            React Native · Cross-Platform
+          </span>
+          <span className="chip-3d rounded px-2 py-0.5 font-mono text-[10px]" style={{ color: "var(--accent)" }}>
+            Firebase Sync
+          </span>
+        </div>
 
-      <div className="mt-4 grid items-center gap-4 sm:grid-cols-[0.85fr_1.15fr]">
-        {/* Circular Progress / Ring Component */}
-        <div
-          className="flex flex-col items-center justify-center rounded-lg border p-4"
-          style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}
-        >
+        <div className="mt-4 grid items-center gap-4 sm:grid-cols-[0.85fr_1.15fr]">
+          {/* Circular Progress / Ring Component */}
+          <div
+            className="depth-layer-2 flex flex-col items-center justify-center rounded-xl border p-4"
+            style={{
+              borderColor: "var(--line-strong)",
+              backgroundColor: "var(--bg-soft)",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 28px -16px rgba(0,0,0,0.75)",
+            }}
+          >
           <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
             <circle cx="44" cy="44" r="34" stroke="var(--line-strong)" strokeWidth="6" />
             <path
+              className="stroke-draw-on-view"
               d="M44 10 A34 34 0 1 1 15 62"
               stroke="var(--accent)"
               strokeWidth="6"
@@ -237,6 +269,7 @@ export function EarnProVisual() {
             />
             <circle cx="44" cy="44" r="22" stroke="var(--line)" strokeWidth="1" strokeDasharray="2 3" />
             <path
+              className="stroke-draw-on-view"
               d="M36 44.5 L42 50.5 L53 38"
               stroke="var(--fg)"
               strokeWidth="2.5"
@@ -275,7 +308,7 @@ export function EarnProVisual() {
             </span>
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border px-3.5 py-2.5" style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}>
+          <div className="depth-layer-2 flex items-center justify-between rounded-xl border px-3.5 py-2.5" style={{ borderColor: "var(--line-strong)", backgroundColor: "var(--bg-soft)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 20px -14px rgba(0,0,0,0.65)" }}>
             <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
               <span className="text-xs font-medium" style={{ color: "var(--fg)" }}>
@@ -288,6 +321,7 @@ export function EarnProVisual() {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 }
@@ -297,34 +331,39 @@ export function EarnProVisual() {
  */
 export function SmartAlarmVisual() {
   return (
-    <div
-      className="relative overflow-hidden rounded-xl border p-5"
-      style={{
-        backgroundColor: "var(--bg-deep)",
-        borderColor: "var(--line-strong)",
-      }}
-      aria-hidden="true"
-    >
-      <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
-        <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--fg-soft)" }}>
-          Native Android · Kotlin
-        </span>
-        <span className="font-mono text-[10px]" style={{ color: "var(--accent)" }}>
-          AlarmManager + Notifee
-        </span>
-      </div>
+    <div className="stage-3d">
+      <div
+        className="slab-3d relative overflow-hidden rounded-xl border p-5"
+        style={{
+          backgroundColor: "var(--bg-deep)",
+          borderColor: "var(--line-strong)",
+        }}
+        aria-hidden="true"
+      >
+        <div className="depth-layer-1 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--line)" }}>
+          <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--fg-soft)" }}>
+            Native Android · Kotlin
+          </span>
+          <span className="chip-3d rounded px-2 py-0.5 font-mono text-[10px]" style={{ color: "var(--accent)" }}>
+            AlarmManager + Notifee
+          </span>
+        </div>
 
-      <div className="mt-4 grid items-center gap-4 sm:grid-cols-[0.85fr_1.15fr]">
-        {/* Precision Time Module */}
-        <div
-          className="flex flex-col justify-between rounded-lg border p-4"
-          style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}
-        >
+        <div className="mt-4 grid items-center gap-4 sm:grid-cols-[0.85fr_1.15fr]">
+          {/* Precision Time Module */}
+          <div
+            className="depth-layer-2 flex flex-col justify-between rounded-xl border p-4"
+            style={{
+              borderColor: "var(--line-strong)",
+              backgroundColor: "var(--bg-soft)",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 28px -16px rgba(0,0,0,0.75)",
+            }}
+          >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[9px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>
               Next Trigger
             </span>
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
+            <span className="dial-pulse h-2 w-2 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
           </div>
           <p className="mt-3 font-serif text-3xl font-medium tracking-tight" style={{ color: "var(--fg)" }}>
             06:30
@@ -349,6 +388,7 @@ export function SmartAlarmVisual() {
             <span style={{ color: "var(--accent)" }}>Reboot Persistent</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

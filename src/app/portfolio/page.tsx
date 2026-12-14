@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import TiltCard3D from "@/components/TiltCard3D";
 import { EarnProVisual, SmartAlarmVisual } from "@/components/ProductVisuals";
 
 export const metadata: Metadata = {
@@ -195,8 +196,8 @@ export default function PortfolioPage() {
                 <a
                   key={p.id}
                   href={`#${p.id}`}
-                  className="rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)", color: "var(--fg-soft)" }}
+                  className="chip-3d rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors hover:text-[var(--accent)]"
+                  style={{ color: "var(--fg-soft)" }}
                 >
                   {p.number} · {p.title}
                 </a>
@@ -205,13 +206,15 @@ export default function PortfolioPage() {
           </header>
 
           {/* Flagship Mobile & Native Projects (01 - 02) */}
-          <div className="space-y-6">
+          <div className="space-y-8">
             {projects.slice(0, 2).map((project, idx) => (
-              <article
-                id={project.id}
-                key={project.id}
-                className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-8 lg:p-10"
-              >
+              <div key={project.id} data-scroll-3d="stage" className="scroll-3d-stage">
+                <TiltCard3D
+                  id={project.id}
+                  maxTilt={2.8}
+                  className={`reveal ${idx === 1 ? "reveal-delay-1" : ""} slab-3d premium-bevel surface-elevated scroll-mt-28 rounded-2xl p-6 sm:p-8 lg:p-10`}
+                >
+                  <article>
                 <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
                   <div className={idx === 1 ? "lg:order-1" : "lg:order-2"}>
                     <div className="flex items-center justify-between">
@@ -249,8 +252,8 @@ export default function PortfolioPage() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
-                          style={{ borderColor: "var(--line-strong)", color: "var(--fg)", backgroundColor: "var(--bg-deep)" }}
+                          className="chip-3d rounded-md px-2.5 py-1 font-mono text-[11px]"
+                          style={{ color: "var(--fg)" }}
                         >
                           {tag}
                         </span>
@@ -262,18 +265,22 @@ export default function PortfolioPage() {
                     {project.id === "earnpro" ? <EarnProVisual /> : <SmartAlarmVisual />}
                   </div>
                 </div>
-              </article>
+                </article>
+              </TiltCard3D>
+              </div>
             ))}
           </div>
 
           {/* Web & Custom Platform Archive (03 - 07) */}
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {projects.slice(2).map((project) => (
-              <article
+            {projects.slice(2).map((project, idx) => (
+              <TiltCard3D
                 id={project.id}
                 key={project.id}
-                className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
+                maxTilt={3.5}
+                className={`reveal ${idx % 2 === 1 ? "reveal-delay-1" : ""} surface-card scroll-mt-28 rounded-2xl p-6 sm:p-8`}
               >
+                <article className="flex h-full flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -311,20 +318,21 @@ export default function PortfolioPage() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border px-2.5 py-0.5 font-mono text-[11px]"
-                      style={{ borderColor: "var(--line)", color: "var(--fg-soft)", backgroundColor: "var(--bg-deep)" }}
+                      className="chip-3d rounded-md px-2.5 py-0.5 font-mono text-[11px]"
+                      style={{ color: "var(--fg-soft)" }}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </article>
+                </article>
+              </TiltCard3D>
             ))}
           </div>
 
           {/* Transparent Notice */}
           <section
-            className="mt-10 rounded-xl border p-6 text-xs sm:text-sm leading-relaxed"
+            className="reveal mt-10 rounded-xl border p-6 text-xs sm:text-sm leading-relaxed"
             style={{
               backgroundColor: "var(--bg-deep)",
               borderColor: "var(--line)",
@@ -339,7 +347,7 @@ export default function PortfolioPage() {
 
           {/* Bottom CTA */}
           <section
-            className="mt-10 rounded-xl border p-8 sm:p-12 text-center"
+            className="reveal mt-10 rounded-xl border p-8 sm:p-12 text-center"
             style={{
               borderColor: "var(--line-strong)",
               backgroundColor: "var(--bg-soft)",

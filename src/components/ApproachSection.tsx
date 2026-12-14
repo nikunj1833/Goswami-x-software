@@ -54,20 +54,21 @@ export default function ApproachSection() {
           </p>
         </div>
 
-        {/* Connected Horizontal Pipeline (Desktop) / Vertical Rail (Mobile) */}
-        <div className="reveal mt-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Connected 3D Stepped Pipeline */}
+        <div className="mt-12">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {workflowSteps.map((item, idx) => (
               <div
                 key={item.step}
-                className="relative flex flex-col border-l pl-5 lg:border-l-0 lg:pl-0"
-                style={{ borderColor: "var(--line-strong)" }}
+                className="reveal surface-card group relative flex flex-col rounded-2xl p-5"
+                style={{
+                  transitionDelay: `${idx * 110}ms`,
+                }}
               >
                 <div className="flex items-center">
                   <span
-                    className="relative z-[1] inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold"
+                    className="chip-3d relative z-[1] inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold transition-all duration-300 group-hover:border-[var(--accent)] group-hover:shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.14)]"
                     style={{
-                      backgroundColor: "var(--bg-deep)",
                       borderColor: "var(--accent)",
                       color: "var(--accent)",
                     }}
@@ -82,7 +83,7 @@ export default function ApproachSection() {
                     />
                   )}
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-medium" style={{ color: "var(--fg)" }}>
+                <h3 className="mt-4 font-serif text-lg font-medium transition-colors group-hover:text-[var(--accent)]" style={{ color: "var(--fg)" }}>
                   {item.phase}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--fg-soft)" }}>

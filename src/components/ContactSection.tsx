@@ -3,7 +3,7 @@ import ContactForm from "./ContactForm";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="border-b" style={{ borderColor: "var(--line)" }}>
+    <section id="contact" className="section-beam border-b" style={{ borderColor: "var(--line)" }}>
       <div className="mx-auto max-w-[76rem] px-4 py-16 sm:px-6 md:px-10 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="min-w-0">
@@ -56,7 +56,7 @@ export default function ContactSection() {
             </dl>
           </div>
 
-          <div className="surface-elevated rounded-xl p-6 sm:p-8 min-w-0">
+          <div className="reveal reveal-delay-1 slab-3d premium-bevel surface-elevated rounded-2xl p-6 sm:p-8 min-w-0">
             <h3 className="font-serif text-2xl font-medium" style={{ color: "var(--fg)" }}>
               Send a Project Message
             </h3>

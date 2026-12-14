@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TiltCard3D from "./TiltCard3D";
 import { EarnProVisual, SmartAlarmVisual } from "./ProductVisuals";
 
 const ledgerProjects = [
@@ -48,7 +49,7 @@ export default function WorkSection() {
   return (
     <section
       id="work"
-      className="border-b"
+      className="section-beam border-b"
       style={{
         borderColor: "var(--line)",
         backgroundColor: "var(--bg-deep)",
@@ -77,9 +78,23 @@ export default function WorkSection() {
         </div>
 
         {/* Flagship 01: EarnPro */}
-        <article className="reveal mt-10 rounded-xl border p-6 sm:p-8 lg:p-10 surface-card">
-          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <EarnProVisual />
+        <div data-scroll-3d="stage" className="scroll-3d-stage mt-10">
+          <TiltCard3D maxTilt={2.8} className="reveal slab-3d premium-bevel rounded-2xl p-6 sm:p-8 lg:p-10 surface-card">
+          <article className="relative overflow-hidden">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-2 -top-4 hidden select-none font-serif text-[6.5rem] leading-none lg:block"
+            style={{ color: "var(--fg)", opacity: 0.035 }}
+          >
+            01
+          </span>
+          <div className="relative grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <div className="relative">
+              <div className="studio-spotlight" aria-hidden="true" />
+              <div className="relative">
+                <EarnProVisual />
+              </div>
+            </div>
 
             <div>
               <div className="flex items-center gap-3">
@@ -106,12 +121,8 @@ export default function WorkSection() {
                 {["React Native", "Firebase", "Mobile UI", "Haptics"].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
-                    style={{
-                      borderColor: "var(--line-strong)",
-                      backgroundColor: "var(--bg-deep)",
-                      color: "var(--fg)",
-                    }}
+                    className="chip-3d rounded-md px-2.5 py-1 font-mono text-[11px]"
+                    style={{ color: "var(--fg)" }}
                   >
                     {tag}
                   </span>
@@ -129,11 +140,22 @@ export default function WorkSection() {
               </div>
             </div>
           </div>
-        </article>
+          </article>
+          </TiltCard3D>
+        </div>
 
         {/* Flagship 02: SmartAlarm */}
-        <article className="reveal reveal-delay-1 mt-5 rounded-xl border p-6 sm:p-8 lg:p-10 surface-card">
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div data-scroll-3d="stage" className="scroll-3d-stage mt-8">
+          <TiltCard3D maxTilt={2.8} className="reveal reveal-delay-1 slab-3d premium-bevel rounded-2xl p-6 sm:p-8 lg:p-10 surface-card">
+          <article className="relative overflow-hidden">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-2 -top-4 hidden select-none font-serif text-[6.5rem] leading-none lg:block"
+            style={{ color: "var(--fg)", opacity: 0.035 }}
+          >
+            02
+          </span>
+          <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div className="order-2 lg:order-1">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent)" }}>
@@ -159,12 +181,8 @@ export default function WorkSection() {
                 {["Kotlin", "Android SDK", "AlarmManager", "Notifee"].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border px-2.5 py-1 font-mono text-[11px]"
-                    style={{
-                      borderColor: "var(--line-strong)",
-                      backgroundColor: "var(--bg-deep)",
-                      color: "var(--fg)",
-                    }}
+                    className="chip-3d rounded-md px-2.5 py-1 font-mono text-[11px]"
+                    style={{ color: "var(--fg)" }}
                   >
                     {tag}
                   </span>
@@ -182,11 +200,16 @@ export default function WorkSection() {
               </div>
             </div>
 
-            <div className="order-1 lg:order-2">
-              <SmartAlarmVisual />
+            <div className="relative order-1 lg:order-2">
+              <div className="studio-spotlight" aria-hidden="true" />
+              <div className="relative">
+                <SmartAlarmVisual />
+              </div>
             </div>
           </div>
-        </article>
+          </article>
+          </TiltCard3D>
+        </div>
 
         {/* Builds 03–07: Engineering Ledger */}
         <div className="reveal mt-10">
@@ -206,18 +229,19 @@ export default function WorkSection() {
               backgroundColor: "var(--bg-soft)",
             }}
           >
-            {ledgerProjects.map((project) => (
+            {ledgerProjects.map((project, idx) => (
               <Link
                 key={project.id}
                 href={`/portfolio#${project.id}`}
-                className="group grid gap-3 p-5 transition-colors hover:bg-[var(--surface)] md:grid-cols-[3rem_14rem_1fr_auto] md:items-center md:gap-6"
+                className="reveal group grid gap-3 p-5 transition-colors duration-300 hover:bg-[var(--surface)] md:grid-cols-[3rem_14rem_1fr_auto] md:items-center md:gap-6"
+                style={{ transitionDelay: `${idx * 80}ms` }}
               >
                 <span className="font-mono text-xs font-semibold" style={{ color: "var(--accent)" }}>
                   {project.number}
                 </span>
 
-                <div className="min-w-0">
-                  <h3 className="font-serif text-lg font-medium transition-colors group-hover:text-[var(--accent)]" style={{ color: "var(--fg)" }}>
+                <div className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">
+                  <h3 className="font-serif text-lg font-medium transition-colors duration-300 group-hover:text-[var(--accent)]" style={{ color: "var(--fg)" }}>
                     {project.title}
                   </h3>
                   <p className="font-mono text-[11px]" style={{ color: "var(--fg-soft)" }}>
@@ -233,12 +257,8 @@ export default function WorkSection() {
                   {project.tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border px-2 py-0.5 font-mono text-[10px]"
-                      style={{
-                        borderColor: "var(--line)",
-                        backgroundColor: "var(--bg-deep)",
-                        color: "var(--fg-soft)",
-                      }}
+                      className="chip-3d rounded px-2 py-0.5 font-mono text-[10px]"
+                      style={{ color: "var(--fg-soft)" }}
                     >
                       {tag}
                     </span>

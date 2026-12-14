@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative z-[2] overflow-hidden border-t"
+      className="section-beam relative z-[2] overflow-hidden border-t"
       style={{
         borderColor: "var(--line)",
         backgroundColor: "var(--bg-deep)",

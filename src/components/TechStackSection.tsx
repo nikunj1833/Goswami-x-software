@@ -1,3 +1,5 @@
+import TiltCard3D from "./TiltCard3D";
+
 const stackGroups = [
   {
     group: "Mobile & Native Android",
@@ -38,12 +40,12 @@ export default function TechStackSection() {
           </p>
         </div>
 
-        <div className="reveal mt-8 grid gap-6 md:grid-cols-3">
-          {stackGroups.map((col) => (
-            <div
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {stackGroups.map((col, idx) => (
+            <TiltCard3D
               key={col.group}
-              className="rounded-xl border p-5 sm:p-6"
-              style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)" }}
+              maxTilt={3.8}
+              className={`reveal ${idx === 1 ? "reveal-delay-1" : idx === 2 ? "reveal-delay-2" : ""} surface-card rounded-2xl p-5 sm:p-6`}
             >
               <h3 className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
                 {col.group}
@@ -52,18 +54,14 @@ export default function TechStackSection() {
                 {col.items.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border px-2.5 py-1 font-mono text-xs"
-                    style={{
-                      borderColor: "var(--line)",
-                      backgroundColor: "var(--bg-deep)",
-                      color: "var(--fg)",
-                    }}
+                    className="chip-3d rounded-md px-2.5 py-1 font-mono text-xs"
+                    style={{ color: "var(--fg)" }}
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-            </div>
+            </TiltCard3D>
           ))}
         </div>
       </div>

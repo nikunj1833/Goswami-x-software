@@ -18,6 +18,12 @@ export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const navListRef = useRef<HTMLUListElement | null>(null);
+  const [navIndicator, setNavIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, authError, clearAuthError, openAuth, signOut } = useAuth();
@@ -98,6 +104,35 @@ export default function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    const updateIndicator = () => {
+      const listEl = navListRef.current;
+      if (!listEl) return;
+      const activeEl = listEl.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!activeEl) {
+        setNavIndicator((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+        return;
+      }
+      const listRect = listEl.getBoundingClientRect();
+      const activeRect = activeEl.getBoundingClientRect();
+      setNavIndicator({
+        left: activeRect.left - listRect.left - listEl.clientLeft,
+        width: activeRect.width,
+        ready: true,
+      });
+    };
+
+    const rafId = requestAnimationFrame(updateIndicator);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateIndicator);
+    }
+    window.addEventListener("resize", updateIndicator);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", updateIndicator);
+    };
+  }, [pathname]);
+
   const userEmail = user?.email;
   const userName = user?.name || user?.displayName || userEmail || "User";
 
@@ -129,27 +164,43 @@ export default function Header() {
           RN <span className="accent-highlight italic">Developer</span>
         </Link>
 
-        {/* Precision Segmented Navigation Dock */}
+        {/* Precision Segmented Navigation Dock with Gliding Pill */}
         <ul
-          className="hidden items-center gap-1 rounded-full border p-1 text-[13px] md:flex"
+          ref={navListRef}
+          className="relative hidden items-center gap-1 rounded-full border p-1 text-[13px] md:flex"
           style={{
             borderColor: "var(--line)",
             backgroundColor: "var(--bg-soft)",
           }}
         >
+          {navIndicator.ready && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full"
+              style={{
+                width: `${navIndicator.width}px`,
+                transform: `translateX(${navIndicator.left}px)`,
+                backgroundColor: "var(--surface)",
+                boxShadow: "inset 0 0 0 1px var(--line-strong)",
+                transition:
+                  "transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), width 0.48s cubic-bezier(0.16, 1, 0.3, 1)",
+              }}
+            />
+          )}
           {navItems.map((item) => {
             const active = isActive(item.href);
             return (
-              <li key={item.href}>
+              <li key={item.href} className="relative z-[1]">
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className="block rounded-full px-3.5 py-1.5 transition-colors"
+                  className="block rounded-full px-3.5 py-1.5 transition-colors duration-300 ease-out hover:text-[var(--fg)]"
                   style={{
-                    backgroundColor: active ? "var(--surface)" : "transparent",
+                    backgroundColor: !navIndicator.ready && active ? "var(--surface)" : "transparent",
                     color: active ? "var(--accent)" : "var(--fg-soft)",
                     fontWeight: active ? 600 : 400,
-                    boxShadow: active ? "inset 0 0 0 1px var(--line-strong)" : "none",
+                    boxShadow:
+                      !navIndicator.ready && active ? "inset 0 0 0 1px var(--line-strong)" : "none",
                   }}
                 >
                   {item.label}
@@ -334,7 +385,7 @@ export default function Header() {
 
       {isMobileMenuOpen && (
         <div
-          className="border-b px-4 py-4 md:hidden"
+          className="mobile-drawer-enter border-b px-4 py-4 md:hidden"
           style={{
             borderColor: "var(--line)",
             backgroundColor: "var(--bg-soft)",
@@ -400,6 +451,17 @@ export default function Header() {
           </button>
         </div>
       )}
+
+      {/* Architectural scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-left"
+        style={{
+          backgroundColor: "var(--accent)",
+          transform: "scaleX(var(--scroll-progress, 0))",
+          opacity: 0.75,
+        }}
+      />
     </header>
   );
 }

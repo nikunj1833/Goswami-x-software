@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TiltCard3D from "./TiltCard3D";
 
 const directStandards = [
   "Speak directly with the engineer writing and testing your codebase",
@@ -61,8 +62,8 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="reveal reveal-delay-1 space-y-4 min-w-0">
-            <div className="surface-elevated rounded-xl p-6">
+          <div className="reveal reveal-delay-1 space-y-5 min-w-0">
+            <TiltCard3D maxTilt={3.2} className="surface-elevated rounded-2xl p-6">
               <p className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
                 How We Operate
               </p>
@@ -76,9 +77,9 @@ export default function AboutSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </TiltCard3D>
 
-            <div className="surface-card rounded-xl p-6">
+            <TiltCard3D maxTilt={3.2} className="surface-card rounded-2xl p-6">
               <p className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--fg-soft)" }}>
                 What We Deliberately Avoid
               </p>
@@ -90,7 +91,7 @@ export default function AboutSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </TiltCard3D>
           </div>
         </div>
       </div>

@@ -109,8 +109,7 @@ export default function ContactPage() {
             {/* Left Column: Context, Service Inquiries & Information */}
             <div className="space-y-8">
               <section
-                className="rounded-xl border p-6 sm:p-8"
-                style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                className="reveal surface-card rounded-2xl p-6 sm:p-8"
               >
                 <h2 className="font-serif text-xl sm:text-2xl" style={{ color: "var(--fg)" }}>
                   What You Can Inquire About
@@ -148,8 +147,7 @@ export default function ContactPage() {
               </section>
 
               <section
-                className="rounded-xl border p-6 sm:p-8"
-                style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
+                className="reveal reveal-delay-1 surface-card rounded-2xl p-6 sm:p-8"
               >
                 <h2 className="font-serif text-lg sm:text-xl" style={{ color: "var(--fg)" }}>
                   What to Expect
@@ -176,7 +174,7 @@ export default function ContactPage() {
             {/* Right Column: Contact Form */}
             <div>
               <div
-                className="surface-elevated rounded-xl p-6 sm:p-8"
+                className="reveal reveal-delay-1 slab-3d premium-bevel surface-elevated rounded-2xl p-6 sm:p-8"
               >
                 <h2 className="font-serif text-2xl" style={{ color: "var(--fg)" }}>
                   Send Your Project Inquiry

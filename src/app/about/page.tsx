@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import TiltCard3D from "@/components/TiltCard3D";
 
 export const metadata: Metadata = {
   title: "About RN Developer — Mobile Apps, Games & Software Development",
@@ -121,7 +122,7 @@ export default function AboutPage() {
           <div className="space-y-12">
             {/* Overview & Mission */}
             <section
-              className="rounded-xl border p-7 sm:p-10"
+              className="reveal rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -144,7 +145,7 @@ export default function AboutPage() {
             </section>
 
             {/* Core Development Capabilities */}
-            <section>
+            <section className="reveal">
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
                 Core Capabilities
               </h2>
@@ -154,9 +155,7 @@ export default function AboutPage() {
 
               <div className="mt-6 grid gap-6 md:grid-cols-3">
                 {/* Capability 1 */}
-                <div
-                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
-                >
+                <TiltCard3D maxTilt={3.5} className="reveal surface-card rounded-2xl p-6 flex flex-col justify-between">
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
                       01 · Mobile Apps
@@ -171,14 +170,14 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]" style={{ color: "var(--accent)" }}>
-                    <span>Kotlin</span> · <span>React Native</span> · <span>Firebase</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Kotlin</span>
+                    <span className="chip-3d rounded px-2 py-0.5">React Native</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Firebase</span>
                   </div>
-                </div>
+                </TiltCard3D>
 
                 {/* Capability 2 */}
-                <div
-                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
-                >
+                <TiltCard3D maxTilt={3.5} className="reveal reveal-delay-1 surface-card rounded-2xl p-6 flex flex-col justify-between">
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
                       02 · Games
@@ -193,14 +192,14 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]" style={{ color: "var(--accent)" }}>
-                    <span>Casual Games</span> · <span>2D Mechanics</span> · <span>Optimization</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Casual Games</span>
+                    <span className="chip-3d rounded px-2 py-0.5">2D Mechanics</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Optimization</span>
                   </div>
-                </div>
+                </TiltCard3D>
 
                 {/* Capability 3 */}
-                <div
-                  className="surface-card rounded-xl p-6 flex flex-col justify-between"
-                >
+                <TiltCard3D maxTilt={3.5} className="reveal reveal-delay-2 surface-card rounded-2xl p-6 flex flex-col justify-between">
                   <div>
                     <span className="font-mono text-xs uppercase" style={{ color: "var(--accent)" }}>
                       03 · Web &amp; Tools
@@ -215,15 +214,17 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]" style={{ color: "var(--accent)" }}>
-                    <span>Next.js</span> · <span>TypeScript</span> · <span>Tailwind CSS</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Next.js</span>
+                    <span className="chip-3d rounded px-2 py-0.5">TypeScript</span>
+                    <span className="chip-3d rounded px-2 py-0.5">Tailwind CSS</span>
                   </div>
-                </div>
+                </TiltCard3D>
               </div>
             </section>
 
             {/* Development Approach */}
             <section
-              className="rounded-xl border p-7 sm:p-10"
+              className="reveal rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -235,7 +236,7 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}>
+                <div className="reveal surface-card rounded-xl p-4" style={{ transitionDelay: "0ms" }}>
                   <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>Step 01</span>
                   <h3 className="mt-1 font-serif text-base font-semibold" style={{ color: "var(--fg)" }}>
                     Discovery &amp; Scope
@@ -245,7 +246,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}>
+                <div className="reveal surface-card rounded-xl p-4" style={{ transitionDelay: "100ms" }}>
                   <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>Step 02</span>
                   <h3 className="mt-1 font-serif text-base font-semibold" style={{ color: "var(--fg)" }}>
                     Design &amp; Layout
@@ -255,7 +256,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}>
+                <div className="reveal surface-card rounded-xl p-4" style={{ transitionDelay: "200ms" }}>
                   <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>Step 03</span>
                   <h3 className="mt-1 font-serif text-base font-semibold" style={{ color: "var(--fg)" }}>
                     Clean Build
@@ -265,7 +266,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}>
+                <div className="reveal surface-card rounded-xl p-4" style={{ transitionDelay: "300ms" }}>
                   <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>Step 04</span>
                   <h3 className="mt-1 font-serif text-base font-semibold" style={{ color: "var(--fg)" }}>
                     Testing &amp; QA
@@ -275,7 +276,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border p-4" style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}>
+                <div className="reveal surface-card rounded-xl p-4" style={{ transitionDelay: "400ms" }}>
                   <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>Step 05</span>
                   <h3 className="mt-1 font-serif text-base font-semibold" style={{ color: "var(--fg)" }}>
                     Delivery &amp; Support
@@ -289,7 +290,7 @@ export default function AboutPage() {
 
             {/* Why Work With RN Developer */}
             <section
-              className="rounded-xl border p-7 sm:p-10"
+              className="reveal rounded-xl border p-7 sm:p-10"
               style={{ backgroundColor: "var(--bg-soft)", borderColor: "var(--line)" }}
             >
               <h2 className="font-serif text-2xl sm:text-3xl" style={{ color: "var(--fg)" }}>
@@ -333,7 +334,7 @@ export default function AboutPage() {
 
             {/* Call to Action */}
             <section
-              className="rounded-xl border p-8 sm:p-12 text-center"
+              className="reveal rounded-xl border p-8 sm:p-12 text-center"
               style={{
                 borderColor: "var(--line-strong)",
                 backgroundColor: "var(--bg-soft)",

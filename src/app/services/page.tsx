@@ -171,8 +171,8 @@ export default function ServicesPage() {
                 <a
                   key={s.id}
                   href={`#${s.id}`}
-                  className="rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-soft)", color: "var(--fg-soft)" }}
+                  className="chip-3d rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors hover:text-[var(--accent)]"
+                  style={{ color: "var(--fg-soft)" }}
                 >
                   {s.label}
                 </a>
@@ -185,7 +185,7 @@ export default function ServicesPage() {
             {/* Service A: Android App Development (Elevated Core Split) */}
             <article
               id="android-app-development"
-              className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-10"
+              className="reveal slab-3d premium-bevel surface-elevated scroll-mt-28 rounded-2xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -279,7 +279,7 @@ export default function ServicesPage() {
             {/* Service B: Game Development */}
             <article
               id="game-development"
-              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
+              className="reveal surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -363,7 +363,7 @@ export default function ServicesPage() {
             {/* Service C: Google Play Store Publishing Support */}
             <article
               id="play-store-support"
-              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-10"
+              className="reveal reveal-delay-1 surface-card scroll-mt-28 rounded-xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -467,7 +467,7 @@ export default function ServicesPage() {
             {/* Service D: Website Design & Development (Elevated Split) */}
             <article
               id="website-development"
-              className="surface-elevated scroll-mt-28 rounded-xl p-6 sm:p-10"
+              className="reveal slab-3d premium-bevel surface-elevated scroll-mt-28 rounded-2xl p-6 sm:p-10"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -552,7 +552,7 @@ export default function ServicesPage() {
             {/* Service E: Custom Software Development */}
             <article
               id="custom-software"
-              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
+              className="reveal surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -636,7 +636,7 @@ export default function ServicesPage() {
             {/* Service F: App Maintenance & Updates */}
             <article
               id="app-maintenance"
-              className="surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
+              className="reveal reveal-delay-1 surface-card scroll-mt-28 rounded-xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs uppercase tracking-wider" style={{ color: "var(--accent)" }}>
@@ -721,7 +721,7 @@ export default function ServicesPage() {
 
           {/* Bottom CTA */}
           <section
-            className="mt-12 rounded-xl border p-8 sm:p-12 text-center"
+            className="reveal mt-12 rounded-xl border p-8 sm:p-12 text-center"
             style={{
               borderColor: "var(--line-strong)",
               backgroundColor: "var(--bg-soft)",
